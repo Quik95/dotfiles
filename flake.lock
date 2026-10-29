@@ -548,6 +548,38 @@
         "type": "github"
       }
     },
+    "humanizer-pl-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1781520603,
+        "narHash": "sha256-W5uTxuSZzziccutpbXQVmCkVTusN64UrMfSHKlVv0kk=",
+        "owner": "pielas-activy",
+        "repo": "humanizer-pl",
+        "rev": "446d0d4d17fec0c6e3960c830c9e5f1f65c179a9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pielas-activy",
+        "repo": "humanizer-pl",
+        "type": "github"
+      }
+    },
+    "humanizer-skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793171853,
+        "narHash": "sha256-KaAcA2rxlkae3DID4w3GFQbyXrnararlHVrL32C5jeE=",
+        "owner": "blader",
+        "repo": "humanizer",
+        "rev": "0ef9fe5bc3572734fd3ae6c448fe00a30cd5dcf0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "blader",
+        "repo": "humanizer",
+        "type": "github"
+      }
+    },
     "lazyvim": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -907,6 +939,8 @@
         "cloakbrowser": "cloakbrowser",
         "gnome-ai-usage": "gnome-ai-usage",
         "home-manager": "home-manager",
+        "humanizer-pl-skill": "humanizer-pl-skill",
+        "humanizer-skill": "humanizer-skill",
         "lazyvim": "lazyvim",
         "llm-agents": "llm-agents",
         "neko-rs": "neko-rs",

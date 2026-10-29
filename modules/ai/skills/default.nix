@@ -19,7 +19,11 @@
     opencode-power-pack = {
       input = "opencode-power-pack";
       subdir = "skills";
-      filter.maxDepth = 1;
+      # Its own `humanizer` (ES/EN) would collide with blader/humanizer's id.
+      filter = {
+        maxDepth = 1;
+        nameRegex = "agents-md-improver";
+      };
     };
     ast-grep = {
       input = "ast-grep-skill";
@@ -35,6 +39,15 @@
       input = "wshobson-agents";
       subdir = "plugins/shell-scripting/skills";
       filter.maxDepth = 1;
+    };
+    # Root-level SKILL.md: the source name becomes the skill id.
+    humanizer = {
+      input = "humanizer-skill";
+      filter.maxDepth = 0;
+    };
+    humanizer-pl = {
+      input = "humanizer-pl-skill";
+      filter.maxDepth = 0;
     };
   };
 
@@ -52,6 +65,8 @@
         "nix-best-practices"
         "bash-defensive-patterns"
         "shellcheck-configuration"
+        "humanizer"
+        "humanizer-pl"
       ];
       skills = {};
     };

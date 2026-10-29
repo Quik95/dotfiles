@@ -113,6 +113,16 @@
       flake = false;
     };
 
+    humanizer-skill = {
+      url = "github:blader/humanizer";
+      flake = false;
+    };
+
+    humanizer-pl-skill = {
+      url = "github:pielas-activy/humanizer-pl";
+      flake = false;
+    };
+
     agent-skills = {
       url = "github:Kyure-A/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";

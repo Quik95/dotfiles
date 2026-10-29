@@ -102,6 +102,9 @@
       bind -M insert ctrl-backspace backward-kill-word # Terminals that report modified keys
       bind -M insert \r __enter_or_ls        # Enter: run ls on an empty command line
 
+      # Auto-escape spaces in existing paths while typing and pasting
+      source ${./path-escape.fish}
+
       # Completion function for detach - suggest commands from PATH
       complete -c detach -a '(__fish_complete_command)'
     '';

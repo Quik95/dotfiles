@@ -209,11 +209,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792950299,
-        "narHash": "sha256-MZ9dY/smkC5J5dTx+DEH9Nt5+gmtSoCI0j4s0K7VUko=",
+        "lastModified": 1793439328,
+        "narHash": "sha256-/LQMAupkBrhMlpNkmVOVHoxa9Z0/6UMKP6sTBd+SwNM=",
         "owner": "CloakHQ",
         "repo": "CloakBrowser",
-        "rev": "146f46e07d4213e54f2c1440aa20093474823371",
+        "rev": "b860957b1299967e1f0226b629b1da2d36e53c82",
         "type": "github"
       },
       "original": {
@@ -495,11 +495,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793308131,
-        "narHash": "sha256-mb8FJyIGJY2yCTZiTWxzEiwaL5nWYvIrYDlI/1lKIkk=",
+        "lastModified": 1793308740,
+        "narHash": "sha256-psUPqcem5bgzXNDJ0cVNpITTBO+ksM+v+mzbgTNmwR4=",
         "owner": "Quik95",
         "repo": "gnome-ai-usage",
-        "rev": "8b8070235e46c29853d4db5b5bb515ac4d0d166d",
+        "rev": "d4ed9abba321af3894a60770f140cec2dc0004a0",
         "type": "github"
       },
       "original": {
@@ -612,11 +612,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1793216108,
-        "narHash": "sha256-8g7NBybH8skrUEEVuhY4c5IjOEK3K/92IiHUc+ffXi4=",
+        "lastModified": 1793435943,
+        "narHash": "sha256-kl4L50m8mMMyQLjH2d46ljtdzR+9vlgpoDmOrpNV/SU=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "b87f6329012591fc1af978866e57d9c866b146ef",
+        "rev": "b14f9d18b6d127221bd9f63817a40e1cca2b344b",
         "type": "github"
       },
       "original": {
@@ -778,11 +778,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1793110635,
-        "narHash": "sha256-dhoW6VgFWlaodSY5jrBn+CF2FLmaUvDVgM7+C7T2+NM=",
+        "lastModified": 1793341285,
+        "narHash": "sha256-Y1CiZ4SoBUjLQyQM/pY+rS2dXD3CHLPstF0lmOc73D4=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "31ecbaca1bdefa45dffc409f0250bd8039ea0010",
+        "rev": "1c89083e451e891152365b799595cf7790a43325",
         "type": "github"
       },
       "original": {
@@ -819,11 +819,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793219800,
-        "narHash": "sha256-r7LtA/+p6IdScN0bi2T6HHrOERUZTy5QG9P5is7QaQo=",
+        "lastModified": 1793462882,
+        "narHash": "sha256-HH2w+RLwfqPFmChalSEKsQ2C3CiOJpBO7DNetMGsu0Q=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "904e6c5e1a73e5efea989600adda1d4d733fed5d",
+        "rev": "3405461b4c245622190ec1fe0120b2cabf2f7b0f",
         "type": "github"
       },
       "original": {
@@ -845,11 +845,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1793209389,
-        "narHash": "sha256-fQrdTtliCGjsfVj3NiiwW/1TXFCyuWsjT5gv6Gezhu4=",
+        "lastModified": 1793463321,
+        "narHash": "sha256-AUdQuz9EwlAX1ycD1MhB7LuBWq0RMyPFPvWDHo/huZY=",
         "owner": "can1357",
         "repo": "oh-my-pi",
-        "rev": "48ab8687eed83c1f33a73bdc5489034c41b9a935",
+        "rev": "35c5fc5f9a14ca8260803740c7da1a3243f79b49",
         "type": "github"
       },
       "original": {
@@ -1159,15 +1159,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1793179357,
-        "narHash": "sha256-VjhCiJNlOempEMXSCHQczZDNiHuPdkOxmO05IndDiL4=",
+        "lastModified": 1792580937,
+        "narHash": "sha256-FMSQ6DSdXjAsWCD18wK2KE+fwuBsj3YbD3Y53kASq88=",
         "owner": "Muddyblack",
         "repo": "tidesi",
-        "rev": "9ae364a0c63efe8cea57997edc2d6b62f0dba1c1",
+        "rev": "3dc5da68e73f6ec3d3a44ebf26535dd6fe35e20c",
         "type": "github"
       },
       "original": {
         "owner": "Muddyblack",
+        "ref": "v4.0.1",
         "repo": "tidesi",
         "type": "github"
       }
@@ -1343,11 +1344,11 @@
     "wshobson-agents": {
       "flake": false,
       "locked": {
-        "lastModified": 1792273157,
-        "narHash": "sha256-v4Qt1zPrIp0rlmEWh+3qrTRbx6oVvY0ci80WbkmXzWg=",
+        "lastModified": 1793403286,
+        "narHash": "sha256-UBBcidGPtl3sKG1+m5aPW/xS31SPVw3Qyo6J4ELlj6I=",
         "owner": "wshobson",
         "repo": "agents",
-        "rev": "0874a27b17a22e2b7c2e2bcd725768e0803cad06",
+        "rev": "7e2fb559cf4b824b27f1fec49fe88f7511066d26",
         "type": "github"
       },
       "original": {

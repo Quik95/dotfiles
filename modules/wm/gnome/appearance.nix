@@ -44,5 +44,7 @@ in
       package = pkgs.adwaita-icon-theme;
       name = "Adwaita";
       size = 24;
+      # XCURSOR_PATH already includes $XDG_DATA_HOME/icons; skip ~/.icons (xdg-ninja).
+      dotIcons.enable = false;
     };
   }

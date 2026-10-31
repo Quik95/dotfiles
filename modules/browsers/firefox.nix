@@ -108,9 +108,9 @@ in {
         "dom.security.https_only_mode_ever_enabled" = true;
 
         # Network
-        "network.trr.mode" = 2;
-        "network.trr.uri" = "https://mozilla.cloudflare-dns.com/dns-query";
-        "network.trr.bootstrapAddress" = "1.1.1.1";
+        "network.trr.mode" = 3;
+        "network.trr.uri" = "https://dns.quad9.net/dns-query";
+        "network.trr.bootstrapAddress" = "9.9.9.9";
         "network.dns.echconfig.enabled" = true;
 
         # UI improvements

@@ -1,11 +1,14 @@
 {pkgs, ...}: let
   env = import ../shared/env.nix;
 in {
-  # Enable networking
-  networking.networkmanager.enable = true;
+  # Enable networking; ignore DHCP-provided DNS so only the servers below are used
+  networking.networkmanager = {
+    enable = true;
+    dns = "none";
+  };
 
-  # DNS configuration
-  networking.nameservers = ["1.1.1.1" "8.8.8.8"];
+  # DNS configuration (Quad9, malware-blocking, DNSSEC-validating)
+  networking.nameservers = ["9.9.9.9" "149.112.112.112" "2620:fe::fe"];
 
   services.avahi = {
     enable = true;

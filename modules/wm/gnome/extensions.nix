@@ -38,7 +38,8 @@
         passthru.extensionUuid = uuid;
       } ''
         mkdir -p $out/share/gnome-shell/extensions
-        cp -r ${base}/share/gnome-shell/extensions/${uuid} $out/share/gnome-shell/extensions/
+        # -L: schemas/ holds relative symlinks into share/gsettings-schemas, outside the copied directory.
+        cp -rL ${base}/share/gnome-shell/extensions/${uuid} $out/share/gnome-shell/extensions/
       ''
     else fallback;
 

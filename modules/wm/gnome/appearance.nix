@@ -39,12 +39,9 @@ in
       gtk4.extraConfig.gtk-decoration-layout = "appmenu:minimize,maximize,close";
     };
 
-    home.pointerCursor = {
-      enable = true;
-      package = pkgs.adwaita-icon-theme;
-      name = "Adwaita";
-      size = 24;
-      # XCURSOR_PATH already includes $XDG_DATA_HOME/icons; skip ~/.icons (xdg-ninja).
-      dotIcons.enable = false;
-    };
+    # No home.pointerCursor here: it exports XCURSOR_SIZE=24, and libXcursor
+    # prefers that over the Xcursor.size resource mutter sets for Xwayland.
+    # With fractional scaling Xwayland runs at 2x (Xcursor.size 48), so X11
+    # windows such as Steam got a half-size pointer. mutter already hands
+    # Xwayland the theme and the scaled size from the gsettings above.
   }

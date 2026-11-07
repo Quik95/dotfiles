@@ -9,6 +9,7 @@ in {
   imports = [
     ./appearance.nix
     ./behavior.nix
+    ./baloo.nix
     ./ai-usage.nix
     ./kdeconnect.nix
     ./panel.nix

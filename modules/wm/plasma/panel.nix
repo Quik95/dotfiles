@@ -60,7 +60,16 @@ in {
               panelLayout = "cpu|cpu_temp|ram|swap|upload|download";
             };
           }
-          "org.kde.plasma.weather"
+          {
+            name = "org.kde.plasma.weather";
+            # BBC resolves places at city level only. Format from kdeplasma-addons
+            # ion_bbcukmet: "<name>, <container>, <country>|<BBC location id>".
+            config.WeatherStation = {
+              provider = "bbcukmet";
+              placeInfo = "Poznań, Poland, PL|3088171";
+              placeDisplayName = "Poznań, Poland, PL";
+            };
+          }
           {
             systemTray.items = {
               shown = [

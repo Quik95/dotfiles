@@ -76,6 +76,8 @@ in {
                 "org.kde.plasma.battery"
                 "org.kde.plasma.bluetooth"
                 "org.kde.plasma.networkmanagement"
+                # On-screen keyboard toggle (plasma-keyboard, behavior.nix).
+                "org.kde.plasma.manage-inputmethod"
                 "org.kde.plasma.volume"
               ];
               # Keep phone and contact indicators in the tray overflow.

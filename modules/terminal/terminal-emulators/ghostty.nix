@@ -1,4 +1,6 @@
-{
+{lib, ...}: let
+  isPlasma = (import ../../../shared/desktop.nix).desktop == "plasma";
+in {
   # Ghostty's `+ssh` installs terminfo on the remote and forwards TERM_PROGRAM/COLORTERM.
   # Only wrap inside Ghostty; other terminals (kitty) keep plain ssh.
   programs.fish.functions.ssh = {
@@ -10,6 +12,10 @@
         command ssh $argv
       end
     '';
+  };
+
+  programs.plasma.shortcuts = lib.mkIf isPlasma {
+    "com.mitchellh.ghostty"."CTRL+grave" = "Ctrl+`";
   };
 
   programs.ghostty = {
@@ -24,7 +30,10 @@
       copy-on-select = "none";
       scrollback-limit-bytes = "unlimited";
       fullscreen = false;
-      keybind = "ctrl+backspace=text:\\x17";
+      keybind = [
+        "ctrl+backspace=text:\\x17"
+        "global:ctrl+backquote=toggle_quick_terminal"
+      ];
       link-previews = true;
       link-url = true;
       linux-cgroup = "always";
@@ -32,6 +41,8 @@
       notify-on-command-finish = "unfocused";
       notify-on-command-finish-after = "30s";
       quit-after-last-window-closed = false;
+      quick-terminal-screen = "mouse";
+      quick-terminal-size = "90%, 96%";
       resize-overlay = "always";
       selection-clear-on-copy = true;
       unfocused-split-opacity = 0.8;

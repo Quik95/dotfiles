@@ -135,6 +135,11 @@
         home-manager.follows = "home-manager";
       };
     };
+
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {

@@ -7,19 +7,18 @@
 }: let
   llmAgentsPkgs = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 
-  cloakbrowser = inputs.cloakbrowser.packages.${pkgs.stdenv.hostPlatform.system}.cloakbrowserChromium;
   agentBrowserProfile = "${config.xdg.stateHome}/agent-browser/profile";
   agentBrowserEnv = {
     AGENT_BROWSER_HEADED = "1";
     AGENT_BROWSER_NO_XVFB = "1";
-    AGENT_BROWSER_EXECUTABLE_PATH = lib.getExe cloakbrowser;
+    AGENT_BROWSER_EXECUTABLE_PATH = lib.getExe pkgs.chromium;
     AGENT_BROWSER_PROFILE = agentBrowserProfile;
   };
 in {
   home.packages = [
     llmAgentsPkgs.semble
     pkgs.agent-browser
-    cloakbrowser
+    pkgs.chromium
     pkgs.ast-grep
   ];
 
@@ -48,7 +47,7 @@ in {
   # behaves the same way as the server does.
   home.file.".agent-browser/config.json".text = builtins.toJSON {
     headed = true;
-    executablePath = lib.getExe cloakbrowser;
+    executablePath = lib.getExe pkgs.chromium;
     profile = agentBrowserProfile;
   };
 }

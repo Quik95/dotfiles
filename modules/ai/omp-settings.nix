@@ -9,8 +9,8 @@
   ...
 }: let
   ompPackage = pkgs.omp;
-  # Puppeteer's downloaded Chromium is not patched for NixOS; reuse CloakBrowser.
-  ompBrowserPackage = inputs.cloakbrowser.packages.${pkgs.stdenv.hostPlatform.system}.cloakbrowserChromium;
+  # Puppeteer's downloaded Chromium is not patched for NixOS; use nixpkgs Chromium.
+  ompBrowserPackage = pkgs.chromium;
   ompBrowserProfile = "${config.xdg.stateHome}/omp-browser/profile";
   # omp exposes no profile setting; the trailing switch wins over omp's own
   # --user-data-dir, so every launch reuses one persistent profile.

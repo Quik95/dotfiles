@@ -224,26 +224,6 @@
         "type": "github"
       }
     },
-    "cloakbrowser": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794015181,
-        "narHash": "sha256-FMI8BRfKEKDJjEx7bbn5cTKhh0nI5inI+2yhpCdiv/0=",
-        "owner": "CloakHQ",
-        "repo": "CloakBrowser",
-        "rev": "91effe40c7d5157e974fd675065285ca959fdb37",
-        "type": "github"
-      },
-      "original": {
-        "owner": "CloakHQ",
-        "repo": "CloakBrowser",
-        "type": "github"
-      }
-    },
     "crane": {
       "locked": {
         "lastModified": 1790899423,
@@ -974,7 +954,6 @@
         "ast-grep-skill": "ast-grep-skill",
         "bigboss-skills": "bigboss-skills",
         "bootvine": "bootvine",
-        "cloakbrowser": "cloakbrowser",
         "gnome-ai-usage": "gnome-ai-usage",
         "home-manager": "home-manager",
         "humanizer-pl-skill": "humanizer-pl-skill",

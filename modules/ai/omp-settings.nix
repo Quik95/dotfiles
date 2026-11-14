@@ -109,7 +109,10 @@
     };
     python.interpreter = lib.getExe pkgs.python3;
     composer.tokenRate = true;
-    display.cacheMissMarker = true;
+    display = {
+      cacheMissMarker = true;
+      showTurnTime = true;
+    };
     defaultThinkingLevel = "medium";
     advisor.enabled = false;
     enabledModels = [
@@ -118,12 +121,14 @@
       "openai-codex/gpt-6-luna"
       "anthropic/claude-opus-5-5"
     ];
+    edit.modelVariants."anthropic/claude-opus-5-5" = "replace";
     hideThinkingBlock = false;
     modelRoles = {
       advisor = "openai-codex/gpt-6-luna:medium";
       commit = "openai-codex/gpt-6-luna:off";
       default = "openai-codex/gpt-6.1-sol:medium";
       slow = "openai-codex/gpt-6.1-sol:high";
+      plan = "openai-codex/gpt-6.1-sol:xhigh";
     };
     providers.openai-codex.codeMode = "off";
     setupVersion = 2;
@@ -133,7 +138,7 @@
       transparent = true;
       preset = "custom";
       leftSegments = ["vim" "model" "mode" "path" "git" "pr"];
-      rightSegments = ["session_name" "token_total" "context_pct"];
+      rightSegments = ["session_name" "token_total" "cache" "context_pct"];
     };
     theme.dark = "titanium";
     terminal.showProgress = true;
@@ -141,6 +146,7 @@
       mouse = false;
       vimMode = true;
     };
+    update.auto = false;
   };
 in {
   imports = [inputs.omp.homeManagerModules.default];

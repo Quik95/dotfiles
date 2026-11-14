@@ -51,25 +51,25 @@
   };
   ompModelPresetsData = {
     gpt = {
-      default = "openai-codex/gpt-6.1-sol:low";
-      task = "openai-codex/gpt-6.1-sol:low";
+      default = "openai-codex/gpt-6.1-sol:medium";
+      task = "openai-codex/gpt-6.1-sol:medium";
       smol = "openai-codex/gpt-6-luna:medium";
       tiny = "openai-codex/gpt-6-luna:low";
       slow = "openai-codex/gpt-6.1-sol:high";
       plan = "openai-codex/gpt-6.1-sol:xhigh";
-      commit = "google-antigravity/gemini-3.8-flash:low";
-      vision = "google-antigravity/gemini-3.8-flash:medium";
+      commit = "openai-codex/gpt-6-luna:off";
+      vision = "openai-codex/gpt-6-luna:medium";
     };
     claude = {
       default = "anthropic/claude-opus-5-5:medium";
       task = "anthropic/claude-opus-5-5:medium";
-      smol = "google-antigravity/gemini-3.8-flash:medium";
-      tiny = "google-antigravity/gemini-3.8-flash:low";
+      smol = "openai-codex/gpt-6-luna:medium";
+      tiny = "openai-codex/gpt-6-luna:low";
       slow = "anthropic/claude-opus-5-5:high";
       plan = "anthropic/claude-opus-5-5:high";
       advisor = "openai-codex/gpt-6-luna:high";
-      commit = "google-antigravity/gemini-3.8-flash:low";
-      vision = "google-antigravity/gemini-3.8-flash:medium";
+      commit = "openai-codex/gpt-6-luna:off";
+      vision = "openai-codex/gpt-6-luna:medium";
     };
   };
   ompModelPresetsFile = (pkgs.formats.json {}).generate "omp-model-presets.json" ompModelPresetsData;
@@ -110,20 +110,19 @@
     python.interpreter = lib.getExe pkgs.python3;
     composer.tokenRate = true;
     display.cacheMissMarker = true;
-    defaultThinkingLevel = "low";
+    defaultThinkingLevel = "medium";
     advisor.enabled = false;
     enabledModels = [
       "openai-codex/gpt-6-astra"
       "openai-codex/gpt-6.1-sol"
       "openai-codex/gpt-6-luna"
       "anthropic/claude-opus-5-5"
-      "google-antigravity/gemini-3.8-flash"
     ];
     hideThinkingBlock = false;
     modelRoles = {
       advisor = "openai-codex/gpt-6-luna:medium";
-      commit = "google-antigravity/gemini-3.8-flash:low";
-      default = "openai-codex/gpt-6.1-sol:low";
+      commit = "openai-codex/gpt-6-luna:off";
+      default = "openai-codex/gpt-6.1-sol:medium";
       slow = "openai-codex/gpt-6.1-sol:high";
     };
     providers.openai-codex.codeMode = "off";

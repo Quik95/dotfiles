@@ -107,6 +107,7 @@
       freezeOnTurnEnd = false;
       idleCloseSec = 0;
     };
+    skills.ignoredSkills = ["semble"];
     python.interpreter = lib.getExe pkgs.python3;
     composer.tokenRate = true;
     display = {

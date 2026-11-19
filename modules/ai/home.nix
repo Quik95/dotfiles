@@ -8,6 +8,10 @@
     Current system: ${hostname} (NixOS unstable, x86_64-linux)
     Desktop environment: ${desktop}
 
+    ## User Edits
+
+    If comments disappear between edits, there is a 95% chance I removed them while reviewing the code. Treat their removal as intentional; do not restore them unless I ask.
+
     ## Missing Programs
 
     If a command is not installed, run it ad hoc from nixpkgs with comma: `, <command> [args...]` (e.g. `, cowsay hi`).

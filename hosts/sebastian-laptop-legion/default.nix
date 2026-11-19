@@ -47,7 +47,6 @@
     '';
   };
 
-  # mt7925e (WiFi) jest w mainline od 6.7; regresja inicjalizacji BT MT7925 (wmt func ctrl -22) naprawiona upstream w 7.0.10 — stockowy kernel wystarcza. Patrz docs/wifi-mt7925-investigation.md.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "sebastian-laptop-legion";

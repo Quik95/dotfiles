@@ -1,44 +1,72 @@
 # dotfiles
 
+## Layout
+
+The layout follows [Misterio77/nix-config](https://github.com/Misterio77/nix-config):
+hosts import shared modules explicitly; nothing is auto-imported.
+
+```
+hosts/
+  common/global/        NixOS config for every host
+  common/optional/      NixOS modules a host opts into (plasma, gnome, pipewire, steam, …)
+  common/users/<user>/  user accounts
+  common/secrets/       system SOPS files shared between hosts
+  <host>/default.nix    NixOS entry point of the host
+home/<user>/
+  global/               Home Manager config for every host
+  features/             Home Manager features a host opts into (ai, ide, desktop/plasma, …)
+  secrets/              user SOPS files
+  <host>.nix            Home Manager entry point of the host
+modules/
+  nixos/                reusable NixOS modules with options (exported as nixosModules)
+  home-manager/         reusable Home Manager modules with options (exported as homeManagerModules)
+shared/env.nix          values shared by NixOS and Home Manager (username, editor, …)
+```
+
+Home Manager runs standalone (`homeConfigurations`), separately from NixOS.
+
 ## Adding a host
 
 Add an entry to `hosts` in `flake.nix`. Set `nixosModule` to
-`./nixos/hosts/<hostname>/configuration.nix` and `homeModule` to
-`./home-manager/hosts/<hostname>.nix`. Create both files, set
-`networking.hostName` to the same hostname, and import the generated hardware
-configuration in the NixOS module. The flake automatically exposes the NixOS
-configuration, the `sebastian@<hostname>` profile, and a Home Manager check
-(currently for `x86_64-linux`).
+`./hosts/<hostname>` and `homeModule` to `./home/sebastian/<hostname>.nix`.
+The flake automatically exposes the NixOS configuration, the
+`sebastian@<hostname>` profile, and a Home Manager check (currently for
+`x86_64-linux`).
 
-Keep shared settings in `modules/` and machine-specific overrides in the host
-files. Add new files to Git so the flake can see them.
+`hosts/<hostname>/default.nix` imports the hardware configuration,
+`../common/global`, `../common/users/sebastian`, and the
+`../common/optional/*` modules the host needs, and sets
+`networking.hostName` and `system.stateVersion`.
+`home/sebastian/<hostname>.nix` imports `./global` and the `./features/*` the
+host needs.
+
+Add new files to Git so the flake can see them.
 
 ### Choosing a desktop environment
 
-Set the desktop environment in `shared/desktop.nix` to `"plasma"` or `"gnome"`.
-Desktop-specific modules use that setting instead of `hostname`. This includes
-`modules/wm/plasma/*` and `modules/wm/gnome/*`, along with modules that install
-different apps depending on the desktop (`modules/default-apps`,
-`modules/flatpak`, `modules/ssh`, `modules/multimedia/mpv.nix`).
+Each host picks its desktop with two matching imports:
 
-After changing the setting, rebuild NixOS and Home Manager, then log out and
-select the new session in GDM or SDDM before logging back in.
+| Desktop | NixOS | Home Manager |
+|---|---|---|
+| Plasma | `../common/optional/plasma` | `./features/desktop/plasma` |
+| GNOME | `../common/optional/gnome` | `./features/desktop/gnome` |
 
-## Unified modules (nixfiles)
+The Home Manager feature sets the `desktop` option, which shared features read
+(`features/desktop/common/default-apps.nix`, `features/flatpak`,
+`features/cli/ssh`, `features/multimedia/mpv.nix`). A host without a desktop
+imports neither and leaves `desktop = null`.
 
-The module layout is based on "Unified Modules":
+After switching, rebuild NixOS and Home Manager, then log out and select the
+new session in GDM or SDDM before logging back in.
 
-- `modules/common.nix`: Declares shared options (`nixfiles.*`) and automatically imports `common.nix` and `home.nix` modules.
-- `modules/nixos.nix`: The main NixOS module. It automatically imports all `nixos.nix` modules.
-- `modules/home-standalone.nix`: Automatically imports `home.nix` modules for `homeConfigurations`, excluding `core/home.nix`.
-- `modules/<category>/<module>/common.nix`: Option declarations.
-- `modules/<category>/<module>/nixos.nix`: System configuration.
-- `modules/<category>/<module>/home.nix`: Optional Home Manager configuration.
+## Secrets
 
-Enable the modules in the host's NixOS configuration:
+`.sops.yaml` at the repository root covers `hosts/*/secrets/` and
+`home/*/secrets/`:
 
-```nix
-nixfiles.enable = true;
+```bash
+sops home/sebastian/secrets/<file>.yaml
+sops hosts/common/secrets/<file>.env
 ```
 
 ## Setup on a fresh installation
@@ -63,10 +91,10 @@ Create the new host's directory (`new-host` in this example), then generate its
 hardware configuration. Do not manually replace an existing host's file.
 
 ```bash
-sudo nixos-generate-config --show-hardware-config > nixos/hosts/new-host/hardware-configuration.nix
+sudo nixos-generate-config --show-hardware-config > hosts/new-host/hardware-configuration.nix
 ```
 
-Make sure `nixos/hosts/new-host/configuration.nix` imports this file.
+Make sure `hosts/new-host/default.nix` imports this file.
 
 ### 4) Validate and activate
 

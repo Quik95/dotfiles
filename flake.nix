@@ -157,7 +157,12 @@
         nixosModule = ./hosts/sebastian-laptop-legion;
         homeModule = ./home/${env.username}/sebastian-laptop-legion.nix;
       };
+      vps = {
+        nixosModule = ./hosts/vps;
+      };
     };
+    # Hosts without `homeModule` get no Home Manager profile or check.
+    homeHosts = nixpkgs.lib.filterAttrs (_: host: host ? homeModule) hosts;
 
     mkNixos = _: host:
       nixpkgs.lib.nixosSystem {
@@ -184,7 +189,7 @@
       nixpkgs.lib.mapAttrs' (
         hostname: host: nixpkgs.lib.nameValuePair "${env.username}@${hostname}" (mkHome hostname host)
       )
-      hosts;
+      homeHosts;
 
     checks.${system} =
       nixpkgs.lib.mapAttrs' (
@@ -192,7 +197,7 @@
           nixpkgs.lib.nameValuePair "home-manager-${nixpkgs.lib.removePrefix "sebastian-laptop-" hostname}"
           self.homeConfigurations."${env.username}@${hostname}".activationPackage
       )
-      hosts
+      homeHosts
       // {
         formatting = pkgs.runCommand "check-formatting" {} ''
           ${pkgs.alejandra}/bin/alejandra --check --quiet ${self}

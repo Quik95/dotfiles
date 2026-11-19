@@ -31,7 +31,20 @@ Add an entry to `hosts` in `flake.nix`. Set `nixosModule` to
 `./hosts/<hostname>` and `homeModule` to `./home/sebastian/<hostname>.nix`.
 The flake automatically exposes the NixOS configuration, the
 `sebastian@<hostname>` profile, and a Home Manager check (currently for
-`x86_64-linux`).
+`x86_64-linux`). `homeModule` is optional; without it the host gets no Home
+Manager profile.
+
+### Testing a host in a VM
+
+```bash
+nixos-rebuild build-vm --flake .#vps
+./result/bin/run-vps-vm
+```
+
+The VM keeps its disk in `$XDG_STATE_HOME/nixos-vms/<hostname>.qcow2`
+(`~/.local/state/nixos-vms/` by default; `NIX_DISK_IMAGE` overrides it); delete
+the file to start from a clean disk. The `vps` VM runs on the serial console and forwards SSH to
+`localhost:2222` (`ssh -p 2222 sebastian@localhost`).
 
 `hosts/<hostname>/default.nix` imports the hardware configuration,
 `../common/global`, `../common/users/sebastian`, and the

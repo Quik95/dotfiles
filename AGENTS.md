@@ -8,7 +8,7 @@ This repository manages NixOS hosts and Home Manager profiles via a single flake
 - **Home configs:** `homeConfigurations."sebastian@sebastian-laptop-legion"`
 - **Platform:** `x86_64-linux` on NixOS unstable
 - **Desktop:** chosen per host by importing `hosts/common/optional/{plasma,gnome}` (NixOS) and `home/sebastian/features/desktop/{plasma,gnome}` (Home Manager, sets the `desktop` option); keep both trees in sync. Shared modules that differ per desktop read `config.desktop` (HM) or `config.services.desktopManager.*.enable` (NixOS), never the hostname
-- **Adding hosts:** register NixOS and Home Manager module paths in `hosts` in `flake.nix`; outputs and Home Manager checks are generated automatically
+- **Adding hosts:** register NixOS and Home Manager module paths in `hosts` in `flake.nix`; outputs and Home Manager checks are generated automatically. `homeModule` is optional (the `vps` host has none)
 
 ## Environment Details
 

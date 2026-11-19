@@ -16,6 +16,7 @@ in {
       ./packages.nix
       ./pam.nix
       ./sops.nix
+      ./vm-variant.nix
     ]
     ++ builtins.attrValues outputs.nixosModules;
 

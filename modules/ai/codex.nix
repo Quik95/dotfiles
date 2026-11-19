@@ -23,8 +23,8 @@ in {
     package = codexWrapped;
     enableMcpIntegration = true;
     settings = {
-      model = "gpt-5.6-luna";
-      model_reasoning_effort = "xhigh";
+      model = "gpt-6.1-terra";
+      model_reasoning_effort = "medium";
       approval_policy = "never";
       sandbox_mode = "danger-full-access";
       projects = {

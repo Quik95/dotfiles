@@ -51,25 +51,25 @@
   };
   ompModelPresetsData = {
     gpt = {
-      default = "openai-codex/gpt-6.1-sol:medium";
-      task = "openai-codex/gpt-6.1-sol:medium";
-      smol = "openai-codex/gpt-6-luna:medium";
-      tiny = "openai-codex/gpt-6-luna:low";
-      slow = "openai-codex/gpt-6.1-sol:high";
-      plan = "openai-codex/gpt-6.1-sol:xhigh";
-      commit = "openai-codex/gpt-6-luna:off";
-      vision = "openai-codex/gpt-6-luna:medium";
+      default = "openai-codex/gpt-6.2-sol:medium";
+      task = "openai-codex/gpt-6.2-sol:medium";
+      smol = "openai-codex/gpt-6.1-terra:medium";
+      tiny = "openai-codex/gpt-6.1-terra:medium";
+      slow = "openai-codex/gpt-6.2-sol:high";
+      plan = "openai-codex/gpt-6.2-sol:xhigh";
+      commit = "openai-codex/gpt-6.1-terra:medium";
+      vision = "openai-codex/gpt-6.1-terra:medium";
     };
     claude = {
       default = "anthropic/claude-opus-5-5:medium";
       task = "anthropic/claude-opus-5-5:medium";
-      smol = "openai-codex/gpt-6-luna:medium";
-      tiny = "openai-codex/gpt-6-luna:low";
+      smol = "openai-codex/gpt-6.1-terra:medium";
+      tiny = "openai-codex/gpt-6.1-terra:medium";
       slow = "anthropic/claude-opus-5-5:high";
       plan = "anthropic/claude-opus-5-5:high";
-      advisor = "openai-codex/gpt-6-luna:high";
-      commit = "openai-codex/gpt-6-luna:off";
-      vision = "openai-codex/gpt-6-luna:medium";
+      advisor = "openai-codex/gpt-6.1-terra:medium";
+      commit = "openai-codex/gpt-6.1-terra:medium";
+      vision = "openai-codex/gpt-6.1-terra:medium";
     };
   };
   ompModelPresetsFile = (pkgs.formats.json {}).generate "omp-model-presets.json" ompModelPresetsData;
@@ -117,22 +117,20 @@
     defaultThinkingLevel = "medium";
     advisor.enabled = false;
     enabledModels = [
-      "openai-codex/gpt-6-astra"
-      "openai-codex/gpt-6.1-sol"
-      "openai-codex/gpt-6-luna"
+      "openai-codex/gpt-6.2-astra"
+      "openai-codex/gpt-6.2-sol"
+      "openai-codex/gpt-6.1-terra"
       "anthropic/claude-opus-5-5"
     ];
     edit.modelVariants."anthropic/claude-opus-5-5" = "replace";
     hideThinkingBlock = false;
     modelRoles = {
-      advisor = "openai-codex/gpt-6-luna:medium";
-      commit = "openai-codex/gpt-6-luna:off";
-      default = "openai-codex/gpt-6.1-sol:medium";
-      slow = "openai-codex/gpt-6.1-sol:high";
-      plan = "openai-codex/gpt-6.1-sol:xhigh";
+      advisor = "openai-codex/gpt-6.1-terra:medium";
+      commit = "openai-codex/gpt-6.1-terra:medium";
+      default = "openai-codex/gpt-6.2-sol:medium";
+      slow = "openai-codex/gpt-6.2-sol:high";
+      plan = "openai-codex/gpt-6.2-sol:xhigh";
     };
-    providers.openai-codex.codeMode = "off";
-    setupVersion = 2;
     startup.quiet = true;
     statusLine = {
       compactThinkingLevel = false;

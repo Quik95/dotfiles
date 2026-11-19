@@ -7,7 +7,7 @@ This repository manages NixOS hosts and Home Manager profiles via a single flake
 - **System configs:** `nixosConfigurations.sebastian-laptop-legion`
 - **Home configs:** `homeConfigurations."sebastian@sebastian-laptop-legion"`
 - **Platform:** `x86_64-linux` on NixOS unstable
-- **Desktop:** selected in `shared/desktop.nix` (`"plasma"` or `"gnome"`); `modules/wm/{plasma,gnome}` are kept in sync, and desktop-specific modules gate on this value, never on the hostname
+- **Desktop:** chosen per host by importing `hosts/common/optional/{plasma,gnome}` (NixOS) and `home/sebastian/features/desktop/{plasma,gnome}` (Home Manager, sets the `desktop` option); keep both trees in sync. Shared modules that differ per desktop read `config.desktop` (HM) or `config.services.desktopManager.*.enable` (NixOS), never the hostname
 - **Adding hosts:** register NixOS and Home Manager module paths in `hosts` in `flake.nix`; outputs and Home Manager checks are generated automatically
 
 ## Environment Details
@@ -95,22 +95,32 @@ nix run nixpkgs#nvfetcher -- --filter '^<name>$' && nix fmt .
 ### Secret management
 
 ```bash
-# Run from home-manager/: .sops.yaml lives there and creation rules are only found from cwd upward
-cd home-manager && sops secrets/<file>.yaml
+# .sops.yaml is at the repo root; rules cover hosts/<dir>/secrets/ and home/<user>/secrets/
+sops home/sebastian/secrets/<file>.yaml
+sops hosts/common/secrets/<file>.env
 ```
 
 ## Module Loading
 
-- `modules/nixos.nix`, `modules/common.nix`, and `modules/home-standalone.nix` recursively auto-import every file under `modules/` ending in `nixos.nix`, `common.nix`, or `home.nix`. No manual registration needed.
-- Other files (e.g. `default.nix`, helpers) load only when imported from one of those; keep helpers off these suffixes to avoid accidental auto-import.
-- Host-specific config: `nixos/hosts/<host>/` and `home-manager/hosts/<host>.nix`, registered in `hosts` in `flake.nix`.
+Layout follows [Misterio77/nix-config](https://github.com/Misterio77/nix-config); nothing is auto-imported, every host lists its imports explicitly.
+
+- `hosts/<host>/default.nix`: NixOS entry; imports `hardware-configuration.nix`, `../common/global`, `../common/users/sebastian`, and the `../common/optional/*` modules it needs.
+- `hosts/common/global/`: NixOS config for every host (locale, nix/nh, CLI packages, sops key, PAM). Also imports every `outputs.nixosModules` entry.
+- `hosts/common/optional/`: NixOS modules a host opts into (desktop environments, pipewire, steam, btrfs/snapper, wireless, laptop power, …).
+- `hosts/common/secrets/`: system-level SOPS files shared between hosts; host-only secrets go in `hosts/<host>/secrets/`.
+- `home/sebastian/<host>.nix`: Home Manager entry; imports `./global` and the `./features/*` it needs.
+- `home/sebastian/global/`: HM config for every host (CLI via `features/cli`, sops, stylix, env vars). Also imports every `outputs.homeManagerModules` entry.
+- `home/sebastian/features/`: HM features a host opts into (`ai`, `browsers`, `desktop/{common,plasma,gnome}`, `ide`, `multimedia`, …).
+- `home/sebastian/secrets/`: user-level SOPS files.
+- `modules/{nixos,home-manager}/`: only reusable modules that declare options, exported as `nixosModules` / `homeManagerModules` and listed in their `default.nix`.
+- Register a new host in `hosts` in `flake.nix`.
 
 ## Code Conventions
 
 - Use 2-space indentation.
 - Use double quotes for strings.
 - Use kebab-case filenames (example: `laptop-power.nix`).
-- Split a module into `nixos.nix` / `home.nix` / `common.nix` by target; use `default.nix` only for subtrees imported explicitly.
+- System config goes under `hosts/`, Home Manager config under `home/`; a directory module's entry point is `default.nix`.
 - Format with `alejandra` via `nix fmt`.
 
 ## External Package Sources
@@ -175,7 +185,7 @@ sops.secrets."API_KEY" = {
 };
 
 # 2) Wrap binaries and export at runtime (preferred for CLI tools)
-#    wrapWithSecrets = import ./wrap-with-secrets.nix {inherit pkgs lib;};  # modules/ai/
+#    wrapWithSecrets = import ./wrap-with-secrets.nix {inherit pkgs lib;};  # home/sebastian/features/ai/
 toolWrapped = wrapWithSecrets {
   pkg = pkgs.some-cli;
   binary = "some-cli";
@@ -194,17 +204,17 @@ Do not inline secret values in Nix code or use `builtins.readFile` for secret co
 
 ### Sudo access for AI agents
 
-The sudo password is encrypted in `home-manager/secrets/sudo-password.yaml`.
+The sudo password is encrypted in `home/sebastian/secrets/sudo-password.yaml`.
 Home Manager exposes it at `~/.config/sops-nix/secrets/sudo-password`, a symlink to the decrypted runtime secret with mode `0600`.
 Use `sudo -S -p "" -- <command> < "$HOME/.config/sops-nix/secrets/sudo-password"` for commands requiring root.
 Never print or expose the password in tool output, prompts, logs, command arguments, or environment variables.
-Access does not authorize destructive or unrelated actions. After changing the account password, update the SOPS secret from `home-manager/` with `sops secrets/sudo-password.yaml` and reactivate Home Manager.
+Access does not authorize destructive or unrelated actions. After changing the account password, update the SOPS secret with `sops home/sebastian/secrets/sudo-password.yaml` and reactivate Home Manager.
 
 ## Guardrails
 
-1. Never edit `nixos/hosts/*/hardware-configuration.nix` manually.
+1. Never edit `hosts/*/hardware-configuration.nix` manually.
 2. Commit `flake.lock` after input updates.
-3. Keep secrets encrypted at rest under `home-manager/secrets/`.
+3. Keep secrets encrypted at rest under `hosts/*/secrets/` and `home/*/secrets/`.
 4. Do not make NixOS modules import Home Manager modules directly.
 5. For Home Manager, do not use backup flags; allow activation conflicts to fail loudly.
 6. Pass secrets to programs via SOPS-managed files and runtime loading, not plaintext Nix variables.

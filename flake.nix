@@ -140,9 +140,7 @@
   outputs = {
     self,
     nixpkgs,
-    nix-index-database,
     home-manager,
-    sops-nix,
     nur,
     ...
   } @ inputs: let
@@ -153,39 +151,34 @@
       config.allowUnfree = true;
       overlays = [nur.overlays.default];
     };
+    inherit (self) outputs;
     hosts = {
       sebastian-laptop-legion = {
-        nixosModule = ./nixos/hosts/sebastian-laptop-legion/configuration.nix;
-        homeModule = ./home-manager/hosts/sebastian-laptop-legion.nix;
+        nixosModule = ./hosts/sebastian-laptop-legion;
+        homeModule = ./home/${env.username}/sebastian-laptop-legion.nix;
       };
     };
 
     mkNixos = _: host:
       nixpkgs.lib.nixosSystem {
         inherit system;
-        specialArgs = {inherit inputs;};
-        modules = [
-          sops-nix.nixosModules.sops
-          nix-index-database.nixosModules.default
-          ./modules/nixos.nix
-          host.nixosModule
-        ];
+        specialArgs = {inherit inputs outputs;};
+        modules = [host.nixosModule];
       };
 
     mkHome = hostname: host:
       home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        modules = [
-          ./home-manager/home.nix
-          ./modules/home-standalone.nix
-          host.homeModule
-        ];
+        modules = [host.homeModule];
         extraSpecialArgs = {
-          inherit inputs hostname;
+          inherit inputs outputs hostname;
           sources = pkgs.callPackage ./_sources/generated.nix {};
         };
       };
   in {
+    nixosModules = import ./modules/nixos;
+    homeManagerModules = import ./modules/home-manager;
+
     nixosConfigurations = nixpkgs.lib.mapAttrs mkNixos hosts;
     homeConfigurations =
       nixpkgs.lib.mapAttrs' (

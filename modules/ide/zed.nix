@@ -15,9 +15,12 @@
       "angular"
       "catppuccin"
       "csharp"
+      "git-firefly"
       "html"
+      "just"
       "nix"
       "terraform"
+      "toml"
       "typst"
       "zig"
     ];

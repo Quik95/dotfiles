@@ -1,4 +1,4 @@
-{lib, ...}: let
+let
   purpleRainAccent = "128,91,181";
 in {
   config = {

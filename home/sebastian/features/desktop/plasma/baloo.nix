@@ -1,8 +1,4 @@
-{
-  config,
-  lib,
-  ...
-}: {
+{config, ...}: {
   config = {
     # Source trees (including decompiled sources) flood the content index with
     # unique tokens; baloo_file_extractor grew past 3 GiB of heap on them.

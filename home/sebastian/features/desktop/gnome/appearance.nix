@@ -1,8 +1,4 @@
-{
-  pkgs,
-  lib,
-  ...
-}: {
+{pkgs, ...}: {
   # Plasma leaves "breeze" / "breeze_cursors" behind in the dconf database, and
   # those themes are not installed once plasma6 is gone: GTK then falls back to
   # blank squares for both the pointer and the titlebar icons. Name the themes

@@ -2,7 +2,6 @@
   pkgs,
   lib,
   config,
-  options,
   ...
 }: let
   dropboxPath = "${config.home.homeDirectory}/Dropbox";

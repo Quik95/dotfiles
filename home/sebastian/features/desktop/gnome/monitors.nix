@@ -1,8 +1,4 @@
-{
-  pkgs,
-  lib,
-  ...
-}: let
+{pkgs, ...}: let
   monitorsXml = ./monitors.xml;
 
   # Reassert the layout whenever mutter writes its own. Comparing first keeps

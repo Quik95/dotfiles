@@ -40,6 +40,7 @@ in {
     mask
     mprocs
     kondo
+    powershell
 
     lm_sensors
     smartmontools

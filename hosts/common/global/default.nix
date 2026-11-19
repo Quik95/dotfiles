@@ -9,7 +9,6 @@ in {
   imports =
     [
       inputs.sops-nix.nixosModules.sops
-      inputs.nix-index-database.nixosModules.default
 
       ./locale.nix
       ./nix.nix
@@ -23,7 +22,6 @@ in {
   environment.variables = {
     EDITOR = env.editor;
     VISUAL = env.visual;
-    TERMINAL = env.terminal;
     PAGER = env.pager;
   };
 

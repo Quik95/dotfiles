@@ -15,27 +15,20 @@
     fd
     fish
     neovim
-    powershell
     ripgrep
     shellcheck
     shfmt
 
     # misc
-    fastfetch
     wget
     jq
     sqlite
     ouch
     mtr
     file
-    usbutils
 
     # nix stuff
-    nixd
-    alejandra
     nix-output-monitor
     nvd
-    nurl
-    hydra-check
   ];
 }

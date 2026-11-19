@@ -27,6 +27,10 @@
     fsType = "ext4";
   };
 
+  # No man pages, info or NixOS/Nix manuals on the server.
+  documentation.enable = false;
+  documentation.man.enable = false;
+
   # Key-only login and no user password, so sudo cannot prompt.
   security.sudo.wheelNeedsPassword = false;
 

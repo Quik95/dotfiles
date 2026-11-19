@@ -1,5 +1,9 @@
 # Base for graphical hosts, independent of the desktop environment.
-{pkgs, ...}: {
+{pkgs, ...}: let
+  env = import ../../../shared/env.nix;
+in {
+  environment.variables.TERMINAL = env.terminal;
+
   services.avahi = {
     enable = true;
     nssmdns4 = true;
@@ -33,5 +37,7 @@
     iw
     wirelesstools
     powerline-fonts
+    fastfetch
+    usbutils
   ];
 }

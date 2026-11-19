@@ -16,7 +16,9 @@
     ../common/optional/ananicy.nix
     ../common/optional/bootvine.nix
     ../common/optional/btrfs.nix
+    ../common/optional/comma.nix
     ../common/optional/desktop.nix
+    ../common/optional/dev-tools.nix
     ../common/optional/keyd.nix
     ../common/optional/laptop-power.nix
     ../common/optional/networkmanager.nix
@@ -48,6 +50,8 @@
   };
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  programs.nh.flake = "${(import ../../shared/env.nix).homeDirectory}/Documents/dotfiles";
 
   networking.hostName = "sebastian-laptop-legion";
   networking.networkmanager.ethernet.macAddress = "38:a7:46:3b:16:ed";

@@ -36,6 +36,16 @@ Manager profile.
 
 ### Testing a host in a VM
 
+In the background, as the user unit `nixos-vm-<hostname>`:
+
+```bash
+nix run .#vm-start -- vps              # build and start
+journalctl --user -u nixos-vm-vps -f   # serial console
+nix run .#vm-stop -- vps               # poweroff over SSH; kills QEMU after 60 s
+```
+
+In the foreground, with the console in the terminal (`Ctrl+A X` quits):
+
 ```bash
 nixos-rebuild build-vm --flake .#vps
 ./result/bin/run-vps-vm

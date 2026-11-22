@@ -14,6 +14,7 @@
 in {
   programs.antigravity-cli = {
     enable = true;
+    mutableSettings = true;
     enableMcpIntegration = true;
     # Keep the API key in a runtime-loaded SOPS file, not remote headers.
     mcpServers.context7 = lib.mkForce {
@@ -28,8 +29,4 @@ in {
       colorScheme = "terminal";
     };
   };
-
-  # agy replaces this symlink when persisting preferences. Restore the
-  # declarative settings on activation, including after an interactive save.
-  home.file.".gemini/antigravity-cli/settings.json".force = true;
 }

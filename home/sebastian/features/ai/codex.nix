@@ -21,6 +21,7 @@ in {
   programs.codex = {
     enable = true;
     package = codexWrapped;
+    mutableSettings = true;
     enableMcpIntegration = true;
     settings = {
       model = "gpt-6.1-terra";

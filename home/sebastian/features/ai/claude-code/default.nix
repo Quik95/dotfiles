@@ -154,6 +154,7 @@ in {
     enable = true;
     package = claudeWrapped;
     configDir = env.claudeConfigDir config;
+    mutableSettings = true;
     enableMcpIntegration = true;
     context = aiAgentsSystemInstruction;
     lspServers =

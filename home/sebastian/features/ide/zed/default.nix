@@ -91,6 +91,7 @@
       };
       autosave = "on_focus_change";
       format_on_save = "off";
+      soft_wrap = "none";
       vertical_scroll_margin = 10;
       relative_line_numbers = "enabled";
       base_keymap = "JetBrains";

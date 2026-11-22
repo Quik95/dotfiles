@@ -13,6 +13,8 @@ in {
     NIXPKGS_ALLOW_UNFREE = 1;
 
     # xdg-ninja
+    ANDROID_USER_HOME = "${config.xdg.dataHome}/android";
+    ANDROID_AVD_HOME = "${config.xdg.dataHome}/android/avd";
     HISTFILE = "${config.xdg.stateHome}/bash/history";
     CARGO_HOME = "${config.xdg.dataHome}/cargo";
     CODEX_HOME = "${config.xdg.configHome}/codex";
@@ -22,6 +24,7 @@ in {
     NUGET_PACKAGES = "${config.xdg.cacheHome}/NuGetPackages";
     GNUPGHOME = config.custom.gpg.homedirLocation;
     GRADLE_USER_HOME = "${config.xdg.dataHome}/gradle";
+    GTK2_RC_FILES = "${config.xdg.configHome}/gtk-2.0/gtkrc";
     _JAVA_OPTIONS = "-Djava.util.prefs.userRoot=${config.xdg.configHome}/java";
     NPM_CONFIG_INIT_MODULE = "${config.xdg.configHome}/npm/config/npm-init.js";
     NPM_CONFIG_CACHE = "${config.xdg.cacheHome}/npm";

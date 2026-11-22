@@ -1,9 +1,4 @@
-{
-  lib,
-  pkgs,
-  env,
-  ...
-}: {
+{env, ...}: {
   imports = [
     ./hardware-configuration.nix
     ./boot.nix
@@ -52,14 +47,6 @@
     enable = true;
     mode = 1;
   };
-
-  programs.steam.package = lib.mkDefault (
-    pkgs.steam.override {
-      extraEnv = {
-        MANGOHUD = true;
-      };
-    }
-  );
 
   system.stateVersion = "24.11";
 }

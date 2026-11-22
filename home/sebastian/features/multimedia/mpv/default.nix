@@ -1,4 +1,8 @@
-{lib, ...}: {
+{
+  config,
+  lib,
+  ...
+}: {
   imports = [
     ./bindings.nix
     ./scripts.nix
@@ -53,7 +57,13 @@
       replaygain-fallback = 0;
 
       profile = "high-quality";
-      hwdec = lib.mkDefault "auto";
+      # nvdec avoids a Vulkan hwdec decoder bug on NVIDIA (RTX 5050) that
+      # corrupts frames (blocky macroblock artifacts); other hosts keep auto.
+      hwdec = lib.mkDefault (
+        if config.nixfiles.hardware.nvidia.enable
+        then "nvdec"
+        else "auto"
+      );
       vo = "gpu-next";
 
       scale = "catmull_rom";

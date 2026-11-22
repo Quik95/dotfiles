@@ -1,14 +1,10 @@
 {
   pkgs,
-  lib,
   config,
+  wrapWithSecrets,
   aiAgentsSystemInstruction,
   ...
 }: let
-  wrapWithSecrets = import ./wrap-with-secrets.nix {
-    inherit pkgs lib;
-  };
-
   codexWrapped = wrapWithSecrets {
     pkg = pkgs.codex;
     binary = "codex";
@@ -18,6 +14,14 @@
     };
   };
 in {
+  sops.secrets."CODEX_ZAI_API_KEY" = {
+    sopsFile = ../../secrets/env-secrets.yaml;
+    key = "CODEX_ZAI_API_KEY";
+    format = "yaml";
+  };
+
+  home.sessionVariables.CODEX_HOME = "${config.xdg.configHome}/codex";
+
   programs.codex = {
     enable = true;
     package = codexWrapped;

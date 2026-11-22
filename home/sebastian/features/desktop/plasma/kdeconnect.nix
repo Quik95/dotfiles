@@ -1,8 +1,8 @@
-{lib, ...}: let
-  # The phone paired with GSConnect (../gnome/extensions.nix); KDE
-  # Connect keys per-device settings by the same remote device ID.
-  phoneDeviceId = "509f37abcafb46e6bb3dde9fc301c07d";
-
+{
+  lib,
+  env,
+  ...
+}: let
   # Same feature set GSConnect leaves on: battery, connectivity, find my phone,
   # remote input, presenter and sharing. Everything else stays off until
   # explicitly enabled here, including KDE-only plugins GSConnect lacks.
@@ -42,11 +42,9 @@
     "virtualmonitor"
   ];
 in {
-  config = {
-    # kdeconnectd reads [Plugins] <id>Enabled from the device's config file and
-    # falls back to each plugin's EnabledByDefault, so every plugin is listed.
-    programs.plasma.configFile."kdeconnect/${phoneDeviceId}/config".Plugins =
-      lib.genAttrs (map (p: "kdeconnect_${p}Enabled") enabledPlugins) (_: true)
-      // lib.genAttrs (map (p: "kdeconnect_${p}Enabled") disabledPlugins) (_: false);
-  };
+  # kdeconnectd reads [Plugins] <id>Enabled from the device's config file and
+  # falls back to each plugin's EnabledByDefault, so every plugin is listed.
+  programs.plasma.configFile."kdeconnect/${env.phoneDeviceId}/config".Plugins =
+    lib.genAttrs (map (p: "kdeconnect_${p}Enabled") enabledPlugins) (_: true)
+    // lib.genAttrs (map (p: "kdeconnect_${p}Enabled") disabledPlugins) (_: false);
 }

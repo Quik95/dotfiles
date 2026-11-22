@@ -13,7 +13,6 @@
     bat
     btop
     fd
-    fish
     neovim
     ripgrep
     shellcheck

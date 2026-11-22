@@ -1,9 +1,9 @@
 {
   config,
   lib,
+  env,
   ...
 }: let
-  env = import ../../../../shared/env.nix;
   ifTheyExist = groups: builtins.filter (group: builtins.hasAttr group config.users.groups) groups;
 in {
   users.users.${env.username} = {

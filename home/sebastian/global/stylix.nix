@@ -9,21 +9,5 @@
       popups = 9;
       terminal = 11;
     };
-    targets = {
-      bat.enable = true;
-      btop.enable = true;
-      fish.enable = true;
-      firefox = {
-        enable = true;
-        profileNames = ["default"];
-      };
-      ghostty.enable = true;
-      helix.enable = true;
-      kde.enable = false;
-      kitty.enable = true;
-      lazygit.enable = true;
-      mpv.enable = true;
-      neovim.enable = true;
-    };
   };
 }

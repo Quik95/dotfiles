@@ -41,7 +41,7 @@ in {
       nvidiaBase
       // {
         open = nvidiaBase.open.overrideAttrs (old: {
-          patches = (old.patches or []) ++ [./nvidia-open-sysfs-config-init-fs.patch];
+          patches = (old.patches or []) ++ [./patches/nvidia-open-sysfs-config-init-fs.patch];
         });
       };
     modesetting.enable = true;

@@ -1,6 +1,4 @@
-let
-  env = import ../../../shared/env.nix;
-in {
+{env, ...}: {
   nix.settings = {
     experimental-features = ["nix-command" "flakes"];
     use-xdg-base-directories = true;

@@ -1,0 +1,127 @@
+{lib, ...}: {
+  imports = [
+    ./bindings.nix
+    ./scripts.nix
+  ];
+
+  stylix.targets.mpv.enable = true;
+
+  programs.mpv = {
+    enable = true;
+
+    config = {
+      save-position-on-quit = true;
+      force-seekable = true;
+
+      cache = true;
+      demuxer-max-bytes = "4096MiB";
+
+      prefetch-playlist = true;
+      drag-and-drop = "append";
+
+      gpu-api = "vulkan";
+
+      hr-seek-framedrop = "no";
+      border = "no";
+      msg-color = "yes";
+      msg-module = "yes";
+
+      keep-open = "yes";
+      cursor-autohide = 1000;
+
+      screenshot-format = "png";
+      screenshot-png-compression = 4;
+      screenshot-tag-colorspace = "yes";
+      screenshot-high-bit-depth = "yes";
+
+      blend-subtitles = "no";
+      sub-ass-use-video-data = "all";
+      sub-ass-scale-with-window = "no";
+      sub-auto = "fuzzy";
+      demuxer-mkv-subtitle-preroll = "yes";
+      embeddedfonts = "yes";
+      sub-fix-timing = "yes";
+
+      volume-max = 130;
+      audio-stream-silence = true;
+      audio-file-auto = "fuzzy";
+      audio-pitch-correction = "yes";
+      # Honor per-track loudness tags; leave untagged files at their original gain.
+      replaygain = "track";
+      replaygain-preamp = 0;
+      replaygain-clip = true;
+      replaygain-fallback = 0;
+
+      profile = "high-quality";
+      hwdec = lib.mkDefault "auto";
+      vo = "gpu-next";
+
+      scale = "catmull_rom";
+      dscale = "hermite";
+      cscale = "catmull_rom";
+      temporal-dither = "yes";
+
+      dither = "fruit";
+      dither-depth = "auto";
+
+      deband = "yes";
+      deband-iterations = 1;
+      deband-threshold = 32;
+      deband-range = 16;
+      deband-grain = 4;
+
+      correct-downscaling = "yes";
+
+      linear-upscaling = "no";
+      sigmoid-upscaling = "yes";
+      linear-downscaling = "yes";
+
+      video-sync = "display-resample";
+      interpolation = "yes";
+      tscale = "mitchell";
+
+      target-colorspace-hint = "yes";
+      tone-mapping = "bt.2446a";
+      hdr-compute-peak = "yes";
+      gamut-mapping-mode = "clip";
+
+      deinterlace = "no";
+
+      ytdl = true;
+      ytdl-format = lib.mkDefault "(bestvideo[height<=1080][vcodec*=h264]+bestaudio)/(bestvideo[height<=1080][vcodec!*=vp9]+bestaudio)/(bestvideo[height<=1080]+bestaudio)/best[height<=1080]";
+    };
+
+    profiles = {
+      music = {
+        replaygain = "track";
+        replaygain-preamp = 0;
+        replaygain-clip = false;
+        replaygain-fallback = 0;
+        gapless-audio = "weak";
+        # The global HDMI receiver workaround alters sync and underrun handling.
+        audio-stream-silence = false;
+        audio-display = "embedded-first";
+        force-window = true;
+
+        # Music starts from the beginning, without video-oriented playback state.
+        save-position-on-quit = false;
+        resume-playback = false;
+        keep-open = false;
+        video-sync = "audio";
+        interpolation = false;
+      };
+
+      "protocol.http" = {
+        hls-bitrate = "max";
+      };
+
+      "protocol.https" = {
+        profile = "protocol.http";
+      };
+
+      "protocol.ytdlp" = {
+        profile = "protocol.http";
+      };
+    };
+  };
+}

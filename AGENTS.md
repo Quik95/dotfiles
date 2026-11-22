@@ -7,7 +7,7 @@ This repository manages NixOS hosts and Home Manager profiles via a single flake
 - **System configs:** `nixosConfigurations.sebastian-laptop-legion`
 - **Home configs:** `homeConfigurations."sebastian@sebastian-laptop-legion"`
 - **Platform:** `x86_64-linux` on NixOS unstable
-- **Desktop:** chosen per host by importing `hosts/common/optional/{plasma,gnome}` (NixOS) and `home/sebastian/features/desktop/{plasma,gnome}` (Home Manager, sets the `desktop` option); keep both trees in sync. Shared modules that differ per desktop read `config.desktop` (HM) or `config.services.desktopManager.*.enable` (NixOS), never the hostname
+- **Desktop:** chosen per host by importing `hosts/common/optional/desktop/{plasma,gnome}` (NixOS) and `home/sebastian/features/desktop/{plasma,gnome}` (Home Manager, sets the `desktop` option); keep both trees in sync. Shared modules that differ per desktop read `config.desktop` (HM) or `config.services.desktopManager.*.enable` (NixOS), never the hostname
 - **Adding hosts:** register NixOS and Home Manager module paths in `hosts` in `flake.nix`; outputs and Home Manager checks are generated automatically. `homeModule` is optional (the `vps` host has none)
 
 ## Environment Details
@@ -106,12 +106,14 @@ Layout follows [Misterio77/nix-config](https://github.com/Misterio77/nix-config)
 
 - `hosts/<host>/default.nix`: NixOS entry; imports `hardware-configuration.nix`, `../common/global`, `../common/users/sebastian`, and the `../common/optional/*` modules it needs.
 - `hosts/common/global/`: NixOS config for every host (locale, nix/nh, CLI packages, sops key, PAM). Also imports every `outputs.nixosModules` entry.
-- `hosts/common/optional/`: NixOS modules a host opts into (desktop environments, pipewire, steam, btrfs/snapper, wireless, laptop power, …).
+- `hosts/common/optional/`: NixOS modules a host opts into, grouped by domain (`desktop/{common.nix,plasma,gnome}`, `networking/`, `storage/`, plus standalone modules like `pipewire.nix`, `steam.nix`, `laptop-power.nix`, …).
 - `hosts/common/secrets/`: system-level SOPS files shared between hosts; host-only secrets go in `hosts/<host>/secrets/`.
 - `home/sebastian/<host>.nix`: Home Manager entry; imports `./global` and the `./features/*` it needs.
-- `home/sebastian/global/`: HM config for every host (CLI via `features/cli`, sops, stylix, env vars). Also imports every `outputs.homeManagerModules` entry.
-- `home/sebastian/features/`: HM features a host opts into (`ai`, `browsers`, `desktop/{common,plasma,gnome}`, `ide`, `multimedia`, …).
+- `home/sebastian/global/`: HM config for every host (CLI via `features/cli`, sops, stylix, env vars, XDG dirs). Also imports every `outputs.homeManagerModules` entry.
+- `home/sebastian/features/`: HM features a host opts into (`ai`, `browsers`, `desktop/{common,plasma,gnome}`, `dev`, `ide`, `multimedia`, …).
 - `home/sebastian/secrets/`: user-level SOPS files.
+- `lib/`: shared helpers and constants (`env.nix`, `wrap-with-secrets.nix`), passed through `specialArgs`/`extraSpecialArgs`.
+- `nix/`: flake helper modules (`apps.nix`, `checks.nix`).
 - `modules/{nixos,home-manager}/`: only reusable modules that declare options, exported as `nixosModules` / `homeManagerModules` and listed in their `default.nix`.
 - Register a new host in `hosts` in `flake.nix`.
 
@@ -122,6 +124,14 @@ Layout follows [Misterio77/nix-config](https://github.com/Misterio77/nix-config)
 - Use kebab-case filenames (example: `laptop-power.nix`).
 - System config goes under `hosts/`, Home Manager config under `home/`; a directory module's entry point is `default.nix`.
 - Format with `alejandra` via `nix fmt`.
+
+### Module Organization
+
+- **File vs directory:** keep single-file features flat (e.g. `flatpak.nix`, `ssh.nix`). Promote to `<name>/default.nix` once a module has companion scripts, patches (`patches/`), assets, or split sub-modules; import directories without `/default.nix`.
+- **Feature ownership:** declare feature-specific `sops.secrets`, `home.sessionVariables`, `stylix.targets.*`, and external flake module `imports` in the owning feature, not in `global/`. Keep `global/` to baseline config needed by every host.
+- **Cross-feature boundaries:** share data between features through typed options in `modules/{nixos,home-manager}/` (`nixfiles.*` namespace, alongside top-level `desktop`) rather than cross-feature `_module.args`. Shared developer tooling (LSP servers, `direnv`, `devenv`) belongs in `features/dev/`.
+- **Host & hardware isolation:** keep machine-specific overrides (device IDs, interface names, display/disk filters) in `hosts/<host>/` or `home/<user>/<host>.nix`, or gate cross-cutting workarounds behind capability options such as `nixfiles.hardware.nvidia.enable` — never branch on `hostname` in shared features.
+- **Splitting & style:** group related optional NixOS modules by domain (`desktop/`, `networking/`, `storage/`), split large modules along functional boundaries (e.g. `keymaps.nix`, `bindings.nix`, `statusline.nix`, `extensions/`), prefer `xdg.{configFile,dataFile}` over `home.file.".config/..."`, and omit redundant `config = { ... };` wrappers when a module declares no `options`.
 
 ## External Package Sources
 
@@ -155,11 +165,11 @@ Layout follows [Misterio77/nix-config](https://github.com/Misterio77/nix-config)
 
 ### Shared environment values
 
+`lib/env.nix` is passed to NixOS and Home Manager modules as the `env` special arg:
+
 ```nix
-let
-  env = import ../../../../shared/env.nix;
-in {
-  # Use env.editor, env.terminal, env.browser, etc.
+{env, ...}: {
+  # Use env.username, env.homeDirectory, env.editor, env.terminal, env.browser, etc.
 }
 ```
 
@@ -185,7 +195,7 @@ sops.secrets."API_KEY" = {
 };
 
 # 2) Wrap binaries and export at runtime (preferred for CLI tools)
-#    wrapWithSecrets = import ./wrap-with-secrets.nix {inherit pkgs lib;};  # home/sebastian/features/ai/
+#    `wrapWithSecrets` (from lib/wrap-with-secrets.nix) is passed via extraSpecialArgs in HM.
 toolWrapped = wrapWithSecrets {
   pkg = pkgs.some-cli;
   binary = "some-cli";

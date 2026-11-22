@@ -2,9 +2,9 @@
   imports = [
     ../common
     ./appearance.nix
-    ./dconf.nix
-    ./extensions.nix
-    ./monitors.nix
+    ./behavior.nix
+    ./extensions
+    ./monitors
     ./nautilus.nix
   ];
 

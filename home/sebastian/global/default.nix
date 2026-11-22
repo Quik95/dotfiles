@@ -1,12 +1,10 @@
 # Home Manager config shared by every host.
 {
-  pkgs,
   inputs,
   outputs,
+  env,
   ...
-}: let
-  env = import ../../../shared/env.nix;
-in {
+}: {
   imports =
     [
       inputs.sops-nix.homeManagerModules.sops
@@ -17,6 +15,7 @@ in {
       ./env-vars.nix
       ./sops.nix
       ./stylix.nix
+      ./xdg.nix
       ../features/cli
     ]
     ++ builtins.attrValues outputs.homeManagerModules;
@@ -29,22 +28,4 @@ in {
     stateVersion = "24.11";
     preferXdgDirectories = true;
   };
-
-  home.packages = with pkgs; [
-    fortune
-    ffmpeg-full
-    tokei
-    fselect
-    just
-    git-absorb
-    mask
-    mprocs
-    kondo
-    powershell
-
-    lm_sensors
-    smartmontools
-
-    sops
-  ];
 }

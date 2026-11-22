@@ -1,4 +1,6 @@
 {pkgs, ...}: {
+  stylix.targets.helix.enable = true;
+
   programs.helix = {
     enable = false;
     package = pkgs.evil-helix;

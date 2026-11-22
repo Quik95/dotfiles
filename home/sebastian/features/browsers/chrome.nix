@@ -1,10 +1,9 @@
 {
-  pkgs,
+  config,
   lib,
-  hostname,
   ...
 }: let
-  isLoq = hostname == "sebastian-laptop-legion";
+  useVulkan = !config.nixfiles.hardware.nvidia.enable;
   features =
     [
       "UseOzonePlatform"
@@ -15,14 +14,16 @@
       "VaapiIgnoreDriverChecks"
       "UseMultiPlaneFormatForHardwareVideo"
     ]
-    ++ lib.optionals (!isLoq) [
+    ++ lib.optionals useVulkan [
       "Vulkan"
       "VulkanFromANGLE"
       "DefaultANGLEVulkan"
     ];
-
-  chromeWrapped = pkgs.google-chrome.override {
-    commandLineArgs = lib.concatStringsSep " " ([
+in {
+  programs.google-chrome = {
+    enable = true;
+    commandLineArgs =
+      [
         "--gtk-version=4"
         "--ignore-gpu-blocklist"
         "--enable-features=${lib.concatStringsSep "," features}"
@@ -33,8 +34,6 @@
         "--enable-experimental-web-platform-features"
         "--use-gl=angle"
       ]
-      ++ lib.optionals (!isLoq) ["--use-angle=vulkan"]);
+      ++ lib.optionals useVulkan ["--use-angle=vulkan"];
   };
-in {
-  home.packages = [chromeWrapped];
 }

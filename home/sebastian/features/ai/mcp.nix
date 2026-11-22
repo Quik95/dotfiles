@@ -15,6 +15,12 @@
     AGENT_BROWSER_PROFILE = agentBrowserProfile;
   };
 in {
+  sops.secrets."CONTEXT7_API_KEY" = {
+    sopsFile = ../../secrets/env-secrets.yaml;
+    key = "CONTEXT7_API_KEY";
+    format = "yaml";
+  };
+
   home.packages = [
     llmAgentsPkgs.semble
     pkgs.agent-browser

@@ -1,13 +1,10 @@
 {pkgs, ...}: {
   # Power management optimizations for laptop usage
-
-  # Enable power management
   powerManagement = {
     enable = true;
   };
 
-  # Enable power-profiles-daemon for GNOME integration
-  # Provides power profile switching through GNOME Settings
+  # Power profile switching integration for desktop environments (Plasma / GNOME)
   services.power-profiles-daemon.enable = true;
 
   # Additional kernel parameters for power saving
@@ -17,9 +14,6 @@
     # NMI watchdog can wake CPU unnecessarily
     "nmi_watchdog=0"
   ];
-
-  # Enable fstrim for SSD maintenance (reduces wear and improves performance)
-  services.fstrim.enable = true;
 
   # Install useful power management tools
   environment.systemPackages = with pkgs; [

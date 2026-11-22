@@ -22,6 +22,8 @@ in {
     "com.mitchellh.ghostty"."CTRL+grave" = "Ctrl+`";
   };
 
+  stylix.targets.ghostty.enable = true;
+
   programs.ghostty = {
     enable = true;
     enableFishIntegration = true;

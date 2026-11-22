@@ -1,6 +1,8 @@
 {pkgs, ...}: let
   iniFormat = pkgs.formats.ini {};
 in {
+  home.packages = [pkgs.rsgain];
+
   xdg.configFile."rsgain/presets/music.ini".source = iniFormat.generate "rsgain-music.ini" {
     Global = {
       TagMode = "i";

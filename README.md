@@ -8,19 +8,20 @@ hosts import shared modules explicitly; nothing is auto-imported.
 ```
 hosts/
   common/global/        NixOS config for every host
-  common/optional/      NixOS modules a host opts into (plasma, gnome, pipewire, steam, …)
+  common/optional/      NixOS modules a host opts into (desktop/{plasma,gnome}, networking/, storage/, pipewire, steam, …)
   common/users/<user>/  user accounts
   common/secrets/       system SOPS files shared between hosts
   <host>/default.nix    NixOS entry point of the host
 home/<user>/
   global/               Home Manager config for every host
-  features/             Home Manager features a host opts into (ai, ide, desktop/plasma, …)
+  features/             Home Manager features a host opts into (ai, dev, ide, desktop/plasma, …)
   secrets/              user SOPS files
   <host>.nix            Home Manager entry point of the host
 modules/
   nixos/                reusable NixOS modules with options (exported as nixosModules)
   home-manager/         reusable Home Manager modules with options (exported as homeManagerModules)
-shared/env.nix          values shared by NixOS and Home Manager (username, editor, …)
+lib/                    shared helpers and constants (env.nix, wrap-with-secrets.nix)
+nix/                    flake helper modules (apps.nix, checks.nix)
 ```
 
 Home Manager runs standalone (`homeConfigurations`), separately from NixOS.
@@ -71,12 +72,12 @@ Each host picks its desktop with two matching imports:
 
 | Desktop | NixOS | Home Manager |
 |---|---|---|
-| Plasma | `../common/optional/plasma` | `./features/desktop/plasma` |
-| GNOME | `../common/optional/gnome` | `./features/desktop/gnome` |
+| Plasma | `../common/optional/desktop/plasma` | `./features/desktop/plasma` |
+| GNOME | `../common/optional/desktop/gnome` | `./features/desktop/gnome` |
 
 The Home Manager feature sets the `desktop` option, which shared features read
-(`features/desktop/common/default-apps.nix`, `features/flatpak`,
-`features/cli/ssh`, `features/multimedia/mpv.nix`). A host without a desktop
+(`features/desktop/common/default-apps.nix`, `features/flatpak.nix`,
+`features/cli/gpg`, `features/multimedia/mpv/scripts.nix`). A host without a desktop
 imports neither and leaves `desktop = null`.
 
 After switching, rebuild NixOS and Home Manager, then log out and select the

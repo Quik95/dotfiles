@@ -2,8 +2,11 @@
 {pkgs, ...}: {
   imports = [
     ./default-apps.nix
+    ./spellcheck.nix
     ./terminal-emulators
   ];
+
+  home.sessionVariables.NIXOS_OZONE_WL = 1;
 
   home.packages = with pkgs; [
     resources

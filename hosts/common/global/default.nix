@@ -2,10 +2,9 @@
 {
   inputs,
   outputs,
+  env,
   ...
-}: let
-  env = import ../../../shared/env.nix;
-in {
+}: {
   imports =
     [
       inputs.sops-nix.nixosModules.sops

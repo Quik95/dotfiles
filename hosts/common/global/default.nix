@@ -21,7 +21,6 @@
   environment.variables = {
     EDITOR = env.editor;
     VISUAL = env.visual;
-    PAGER = env.pager;
   };
 
   nixpkgs.config.allowUnfree = true;

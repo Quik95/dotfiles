@@ -4,6 +4,7 @@
     ./boot.nix
     ./gpu.nix
     ./joystick-overrides.nix
+    ./packages.nix
     ./sleep.nix
     ./swap.nix
 

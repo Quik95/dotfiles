@@ -10,24 +10,15 @@
     git
 
     # terminal essentials
-    bat
     btop
     fd
     neovim
     ripgrep
-    shellcheck
-    shfmt
 
     # misc
     wget
     jq
-    sqlite
-    ouch
     mtr
     file
-
-    # nix stuff
-    nix-output-monitor
-    nvd
   ];
 }

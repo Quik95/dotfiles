@@ -23,5 +23,7 @@
     VISUAL = env.visual;
   };
 
+  boot.kernel.sysctl."kernel.sysrq" = 1;
+
   nixpkgs.config.allowUnfree = true;
 }

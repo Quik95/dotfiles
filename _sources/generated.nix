@@ -5,6 +5,14 @@
   fetchFromGitHub,
   dockerTools,
 }: {
+  ada-language-server = {
+    pname = "ada-language-server";
+    version = "2027.0.202610121";
+    src = fetchTarball {
+      url = "https://github.com/AdaCore/ada_language_server/releases/download/2027.0.202610121/als-2027.0.202610121-linux-x64.tar.gz";
+      sha256 = "sha256-U2igayR5Ybvi2xscD2KJmrRBsuL87mJZW+ZPXLETDkY=";
+    };
+  };
   omp-model-presets = {
     pname = "omp-model-presets";
     version = "0.12.0";

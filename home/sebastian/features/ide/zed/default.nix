@@ -16,6 +16,7 @@
     enable = true;
     enableMcpIntegration = true;
     extensions = [
+      "ada"
       "angular"
       "catppuccin"
       "csharp"

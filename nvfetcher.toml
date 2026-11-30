@@ -1,6 +1,10 @@
 # Sources pinned to upstream releases, which `nix flake update` cannot bump.
 # Regenerate _sources/ with `nvfetcher`, then `nix fmt`.
 
+[ada-language-server]
+src.github = "AdaCore/ada_language_server"
+fetch.tarball = "https://github.com/AdaCore/ada_language_server/releases/download/$ver/als-$ver-linux-x64.tar.gz"
+
 [omp-model-presets]
 src.cmd = "curl -fsL https://registry.npmjs.org/@ahrzb/omp-model-presets/latest | jq -r .version"
 fetch.tarball = "https://registry.npmjs.org/@ahrzb/omp-model-presets/-/omp-model-presets-$ver.tgz"

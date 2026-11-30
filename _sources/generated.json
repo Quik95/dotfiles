@@ -1,4 +1,18 @@
 {
+    "ada-language-server": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "ada-language-server",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "sha256": "sha256-U2igayR5Ybvi2xscD2KJmrRBsuL87mJZW+ZPXLETDkY=",
+            "type": "tarball",
+            "url": "https://github.com/AdaCore/ada_language_server/releases/download/2027.0.202610121/als-2027.0.202610121-linux-x64.tar.gz"
+        },
+        "version": "2027.0.202610121"
+    },
     "omp-model-presets": {
         "cargoLock": null,
         "date": null,

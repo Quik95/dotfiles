@@ -2,9 +2,31 @@
   pkgs,
   lib,
   config,
+  sources,
   ...
-}: {
+}: let
+  # Not in nixpkgs; AdaCore's release binary needs patching to run on NixOS.
+  ada-language-server = pkgs.stdenv.mkDerivation {
+    inherit (sources.ada-language-server) pname version src;
+    nativeBuildInputs = [pkgs.autoPatchelfHook];
+    buildInputs = [pkgs.gmp pkgs.stdenv.cc.cc.lib];
+    installPhase = ''
+      install -Dm755 vscode/ada/x64/linux/ada_language_server -t $out/bin
+    '';
+    meta.mainProgram = "ada_language_server";
+  };
+in {
   nixfiles.lsp.servers = {
+    # Zed's Ada extension reads `lsp.als` for both its Ada and GPR servers.
+    als = {
+      package = ada-language-server;
+      command = [(lib.getExe ada-language-server)];
+      extensionToLanguage = {
+        ".adb" = "ada";
+        ".ads" = "ada";
+        ".ada" = "ada";
+      };
+    };
     bashls = {
       package = pkgs.bash-language-server;
       command = [(lib.getExe pkgs.bash-language-server) "start"];

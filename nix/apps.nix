@@ -4,17 +4,56 @@
   env,
 }: {
   # `nix flake update` has no hooks, so nvfetcher sources are bumped alongside it here.
+  # Sources marked `pinned = true` in nvfetcher.toml are only reported when a new
+  # version exists; `nix run .#update -- <name>...` bumps them after review.
   update = {
     type = "app";
-    meta.description = "Update flake inputs and nvfetcher sources";
+    meta.description = "Update flake inputs and unpinned nvfetcher sources; report pinned ones";
     program = lib.getExe (pkgs.writeShellApplication {
       name = "update";
-      runtimeInputs = [pkgs.git pkgs.nvfetcher pkgs.alejandra];
+      # curl and jq also serve the `src.cmd` entries in nvfetcher.toml.
+      runtimeInputs = [pkgs.git pkgs.nvfetcher pkgs.alejandra pkgs.curl pkgs.jq pkgs.remarshal];
       text = ''
         cd "$(git rev-parse --show-toplevel)"
+        tmp=$(mktemp -d)
+        trap 'rm -rf "$tmp"' EXIT
+
+        if [ $# -gt 0 ]; then
+          for name in "$@"; do
+            if ! toml2json nvfetcher.toml | jq -e --arg n "$name" 'has($n)' >/dev/null; then
+              echo "unknown nvfetcher source: $name" >&2
+              exit 1
+            fi
+            toml2json nvfetcher.toml \
+              | jq --arg n "$name" 'del(.[$n].pinned)' \
+              | json2toml >"$tmp/nvfetcher.toml"
+            pattern=$(printf '%s' "$name" | sed 's/[][\\.^$*+?(){}|]/\\&/g')
+            nvfetcher -c "$tmp/nvfetcher.toml" --filter "^$pattern\$"
+          done
+          # The temporary configs record `pinned: false`; regenerate from the real
+          # config without checking any versions to restore the flags.
+          nvfetcher --filter '^$'
+          alejandra --quiet _sources
+          exit 0
+        fi
+
         nix flake update
         nvfetcher
         alejandra --quiet _sources
+
+        for name in $(toml2json nvfetcher.toml | jq -r 'to_entries[] | select(.value.pinned) | .key'); do
+          toml2json nvfetcher.toml \
+            | jq --arg n "$name" '{($n): (.[$n] | del(.pinned))}' \
+            | json2toml >"$tmp/$name.toml"
+          nvfetcher -c "$tmp/$name.toml" -o "$tmp/$name" >/dev/null
+          current=$(jq -r --arg n "$name" '.[$n].version' _sources/generated.json)
+          latest=$(jq -r --arg n "$name" '.[$n].version' "$tmp/$name/generated.json")
+          if [ "$current" != "$latest" ]; then
+            echo "$name: new version $latest (pinned: $current); review before bumping"
+            echo "  source: $(jq -r --arg n "$name" '.[$n].src | .url // if .type == "github" then "https://github.com/\(.owner)/\(.repo)/tree/\(.rev)" else del(.sha256, .name) | tojson end' "$tmp/$name/generated.json")"
+            echo "  bump:   nix run .#update -- $name"
+          fi
+        done
       '';
     });
   };

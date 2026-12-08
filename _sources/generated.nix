@@ -13,6 +13,14 @@
       sha256 = "sha256-U2igayR5Ybvi2xscD2KJmrRBsuL87mJZW+ZPXLETDkY=";
     };
   };
+  aiblock-for-youtube = {
+    pname = "aiblock-for-youtube";
+    version = "4830785/1.1.6";
+    src = fetchurl {
+      url = "https://addons.mozilla.org/firefox/downloads/file/4830785/1.1.6.xpi";
+      sha256 = "sha256-QLj+fQhnMH/bOZNx3J10m6ryN9V6l48eBSegwZkYOzQ=";
+    };
+  };
   omp-model-presets = {
     pname = "omp-model-presets";
     version = "0.12.0";

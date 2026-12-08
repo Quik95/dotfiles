@@ -2,8 +2,28 @@
   pkgs,
   lib,
   config,
+  sources,
   ...
-}: {
+}: let
+  firefoxAddons = pkgs.nur.repos.rycee.firefox-addons;
+
+  aiblock-for-youtube = let
+    source = sources.aiblock-for-youtube;
+  in
+    firefoxAddons.buildFirefoxXpiAddon {
+      inherit (source) pname;
+      version = baseNameOf source.version;
+      addonId = "ai-channel-blocker@aiblock.extension";
+      inherit (source.src) urls;
+      sha256 = source.src.outputHash;
+      meta = {
+        homepage = "https://addons.mozilla.org/firefox/addon/ai-channel-blocker-for-youtube/";
+        description = "Filter AI-generated YouTube channels using community-maintained lists";
+        license = lib.licenses.mit;
+        platforms = lib.platforms.all;
+      };
+    };
+in {
   programs.firefox = {
     policies.ExtensionSettings = lib.listToAttrs (
       map (extension: {
@@ -16,7 +36,8 @@
     profiles.default.extensions = {
       force = true;
 
-      packages = with pkgs.nur.repos.rycee.firefox-addons; [
+      packages = with firefoxAddons; [
+        aiblock-for-youtube
         bitwarden
         consent-o-matic
         gesturefy

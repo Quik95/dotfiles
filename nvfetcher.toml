@@ -1,6 +1,13 @@
 # Sources pinned to upstream releases, which `nix flake update` cannot bump.
 # Regenerate _sources/ with `nvfetcher`, then `nix fmt`.
 
+# AMO download URLs need the file id, so the version is "<file id>/<version>".
+# Pinned: closed-source extension, review each release before bumping.
+[aiblock-for-youtube]
+pinned = true
+src.cmd = "curl -fsL https://addons.mozilla.org/api/v5/addons/addon/ai-channel-blocker-for-youtube/ | jq -r '.current_version | \"\\(.file.id)/\\(.version)\"'"
+fetch.url = "https://addons.mozilla.org/firefox/downloads/file/$ver.xpi"
+
 [ada-language-server]
 src.github = "AdaCore/ada_language_server"
 fetch.tarball = "https://github.com/AdaCore/ada_language_server/releases/download/$ver/als-$ver-linux-x64.tar.gz"

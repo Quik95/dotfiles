@@ -90,7 +90,12 @@ Sources tracked by upstream release or version rather than branch live in `nvfet
 ```bash
 # Bump one nvfetcher source
 nix run nixpkgs#nvfetcher -- --filter '^<name>$' && nix fmt .
+
+# Bump a `pinned = true` source after reviewing the release `nix run .#update` reported
+nix run .#update -- <name>
 ```
+
+Sources marked `pinned = true` in `nvfetcher.toml` are never bumped automatically; `nix run .#update` only prints when a newer version exists so it can be reviewed first.
 
 ### Secret management
 

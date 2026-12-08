@@ -13,6 +13,21 @@
         },
         "version": "2027.0.202610121"
     },
+    "aiblock-for-youtube": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "aiblock-for-youtube",
+        "passthru": null,
+        "pinned": true,
+        "src": {
+            "name": null,
+            "sha256": "sha256-QLj+fQhnMH/bOZNx3J10m6ryN9V6l48eBSegwZkYOzQ=",
+            "type": "url",
+            "url": "https://addons.mozilla.org/firefox/downloads/file/4830785/1.1.6.xpi"
+        },
+        "version": "4830785/1.1.6"
+    },
     "omp-model-presets": {
         "cargoLock": null,
         "date": null,

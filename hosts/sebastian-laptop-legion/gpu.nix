@@ -5,7 +5,6 @@
   ...
 }: let
   isGnome = config.services.desktopManager.gnome.enable;
-  nvidiaBase = config.boot.kernelPackages.nvidiaPackages.latest;
 in {
   # RTX 5050 Mobile (Blackwell) + AMD Ryzen 7 hybrid graphics
 
@@ -32,18 +31,7 @@ in {
     # Required for Blackwell (GB***) and newer architectures
     open = true;
 
-    # Since 615 the open module probes in an `nv-probe` kthread, and on 7.3
-    # kthreads start in an empty nullfs root. `filp_open()` on the PCI sysfs
-    # `config` file fails, so RM treats runtime PM as unavailable and RTD3 shows
-    # "Not supported" (dGPU stays in D0). Patch from CachyOS/kernel-patches;
-    # drop once NVIDIA ships it (patch failing to apply = upstreamed).
-    package =
-      nvidiaBase
-      // {
-        open = nvidiaBase.open.overrideAttrs (old: {
-          patches = (old.patches or []) ++ [./patches/nvidia-open-sysfs-config-init-fs.patch];
-        });
-      };
+    package = config.boot.kernelPackages.nvidiaPackages.latest;
     modesetting.enable = true;
 
     nvidiaSettings = false;

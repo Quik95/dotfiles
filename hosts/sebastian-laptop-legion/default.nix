@@ -40,7 +40,7 @@
   networking.networkmanager.ethernet.macAddress = "38:a7:46:3b:16:ed";
   networking.networkmanager.ensureProfiles.profiles = {
     plus-rpB8.connection.interface-name = "wlp4s0";
-    tcl-2pt7.connection.interface-name = "wlp4s0";
+    t-mobile-0589.connection.interface-name = "wlp4s0";
   };
 
   hardware.i2c.enable = true;

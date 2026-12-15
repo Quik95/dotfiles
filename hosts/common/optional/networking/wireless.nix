@@ -17,9 +17,9 @@
         sopsFile = ../../secrets/wifi-plus-rpB8.env;
         mode = "0400";
       };
-      wifi-tcl-2pt7 = {
+      wifi-t-mobile-0589 = {
         format = "dotenv";
-        sopsFile = ../../secrets/wifi-tcl-2pt7.env;
+        sopsFile = ../../secrets/wifi-t-mobile-0589.env;
         mode = "0400";
       };
     };
@@ -28,7 +28,7 @@
   networking.networkmanager.ensureProfiles = {
     environmentFiles = [
       config.sops.secrets.wifi-plus-rpB8.path
-      config.sops.secrets.wifi-tcl-2pt7.path
+      config.sops.secrets.wifi-t-mobile-0589.path
     ];
 
     profiles.plus-rpB8 = {
@@ -48,20 +48,19 @@
       ipv6.method = "auto";
     };
 
-    profiles.tcl-2pt7 = {
+    profiles.t-mobile-0589 = {
       connection = {
-        id = "TCL-2PT7";
-        uuid = "0caa025f-7661-4e70-ab74-10f7117d162b";
+        id = "T-Mobile_Swiatlowod_0589";
+        uuid = "6507ce73-ea67-4cb7-ad6d-dbfe7b82c17f";
         type = "wifi";
       };
       wifi = {
         mode = "infrastructure";
-        ssid = "TCL-2PT7";
+        ssid = "T-Mobile_Swiatlowod_0589";
       };
       wifi-security = {
-        key-mgmt = "wpa-psk";
-        auth-alg = "open";
-        psk = "$WIFI_TCL_2PT7_PASSWORD";
+        key-mgmt = "sae";
+        psk = "$WIFI_T_MOBILE_0589_PASSWORD";
       };
       ipv4.method = "auto";
       ipv6.method = "auto";

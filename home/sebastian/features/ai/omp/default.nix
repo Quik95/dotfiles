@@ -3,7 +3,6 @@
   inputs,
   lib,
   pkgs,
-  aiAgentsBaseInstruction,
   ...
 }: let
   ompPackage = pkgs.omp;
@@ -64,5 +63,5 @@ in {
     settings = null;
   };
 
-  home.file.".omp/agent/AGENTS.md".text = aiAgentsBaseInstruction;
+  home.file.".omp/agent/AGENTS.md".text = config.nixfiles.ai.instructions.base;
 }

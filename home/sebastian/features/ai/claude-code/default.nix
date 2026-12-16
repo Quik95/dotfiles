@@ -3,7 +3,6 @@
   lib,
   config,
   wrapWithSecrets,
-  aiAgentsSystemInstruction,
   ...
 }: let
   claudeConfigDir = "${config.xdg.configHome}/claude-code";
@@ -20,15 +19,13 @@ in {
     ./statusline.nix
   ];
 
-  home.sessionVariables.CLAUDE_CONFIG_DIR = claudeConfigDir;
-
   programs.claude-code = {
     enable = true;
     package = claudeWrapped;
     configDir = claudeConfigDir;
     mutableSettings = true;
     enableMcpIntegration = true;
-    context = aiAgentsSystemInstruction;
+    context = config.nixfiles.ai.instructions.system;
     lspServers =
       lib.mapAttrs (_: s: {
         command = builtins.head s.command;
@@ -38,14 +35,22 @@ in {
       (lib.filterAttrs (_: s: s.extensionToLanguage != {}) config.nixfiles.lsp.servers);
 
     settings = {
-      includeCoAuthoredBy = false;
+      attribution = {
+        commit = "";
+        pr = "";
+      };
       respondToBashCommands = false;
-      model = "claude-opus-5";
-      effortLevel = "low";
-      modelSettings."claude-opus-5".effortLevel = "low";
+      model = "opus";
+      effortLevel = "medium";
       skipDangerousModePermissionPrompt = true;
+      includeGitInstructions = false;
+      cleanupPeriodDays = 90;
+      disableClaudeAiConnectors = true;
+      showClearContextOnPlanAccept = true;
+      externalEditorContext = true;
       env = {
-        "CLAUDE_CODE_DISABLE_1M_CONTEXT" = 1;
+        CLAUDE_CODE_EXPERIMENTAL_CODE_MODE = "1";
+        DISABLE_UPDATES = "1";
       };
       pluginConfigs = {
         "agents-md@builtin" = {
@@ -56,19 +61,10 @@ in {
       };
       permissions = {
         defaultMode = "bypassPermissions";
-        additionalDirectories = ["/nix/store"];
-        allow = [
-          "Read(//nix/store)"
-          "Read(//nix/store/**)"
-          "LS(//nix/store)"
-          "LS(//nix/store/**)"
-          "Grep(//nix/store/**)"
-        ];
         deny = [
-          "Edit(//nix/store/**)"
+          "Read(/${config.sops.defaultSymlinkPath}/**)"
         ];
       };
-      sandbox.filesystem.denyWrite = ["/nix/store"];
     };
   };
 }

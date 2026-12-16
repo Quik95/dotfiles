@@ -126,12 +126,11 @@
   ccstatuslineSettingsPath = "${config.xdg.configHome}/ccstatusline/settings.json";
 in {
   # ccstatusline updates its settings file, so keep it outside the Nix store.
+  # Each activation replaces it, discarding changes made in the ccstatusline TUI.
   home.activation.installCcstatuslineSettings = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    if [[ ! -v DRY_RUN ]]; then
-      install -d -m 0755 "$(dirname "${ccstatuslineSettingsPath}")"
-      rm -f "${ccstatuslineSettingsPath}"
-      install -m 0644 "${ccstatuslineSettingsFile}" "${ccstatuslineSettingsPath}"
-    fi
+    run install -d -m 0755 "$(dirname "${ccstatuslineSettingsPath}")"
+    run rm -f "${ccstatuslineSettingsPath}"
+    run install -m 0644 "${ccstatuslineSettingsFile}" "${ccstatuslineSettingsPath}"
   '';
 
   programs.claude-code.settings.statusLine = {

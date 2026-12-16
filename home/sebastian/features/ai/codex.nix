@@ -2,7 +2,6 @@
   pkgs,
   config,
   wrapWithSecrets,
-  aiAgentsSystemInstruction,
   ...
 }: let
   codexWrapped = wrapWithSecrets {
@@ -32,6 +31,11 @@ in {
       model_reasoning_effort = "medium";
       approval_policy = "never";
       sandbox_mode = "danger-full-access";
+      # Codex does not expand `${VAR}` in headers, so replace the shared entry.
+      mcp_servers.context7 = {
+        inherit (config.programs.mcp.servers.context7) url;
+        bearer_token_env_var = "CONTEXT7_API_KEY";
+      };
       projects = {
         "${config.home.homeDirectory}/Documents/dotfiles".trust_level = "trusted";
       };
@@ -50,6 +54,6 @@ in {
         ];
       };
     };
-    context = aiAgentsSystemInstruction;
+    context = config.nixfiles.ai.instructions.system;
   };
 }

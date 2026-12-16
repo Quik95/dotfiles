@@ -3,7 +3,6 @@
   lib,
   config,
   wrapWithSecrets,
-  aiAgentsSystemInstruction,
   ...
 }: let
   context7 = wrapWithSecrets {
@@ -39,7 +38,7 @@ in {
     mcpServers.context7 = lib.mkForce {
       command = lib.getExe' context7 "context7-mcp";
     };
-    context.AGENTS = aiAgentsSystemInstruction;
+    context.AGENTS = config.nixfiles.ai.instructions.system;
     settings = {
       toolPermission = "always-proceed";
       artifactReviewPolicy = "always-proceed";

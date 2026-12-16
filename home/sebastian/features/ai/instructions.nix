@@ -60,6 +60,9 @@ in {
     }
   ];
 
-  # omp uses its built-in Eval browser instead of agent-browser.
-  _module.args = {inherit aiAgentsBaseInstruction aiAgentsSystemInstruction;};
+  # omp reads `base` because it uses its built-in Eval browser instead of agent-browser.
+  nixfiles.ai.instructions = {
+    base = aiAgentsBaseInstruction;
+    system = aiAgentsSystemInstruction;
+  };
 }

@@ -38,7 +38,7 @@ in {
       context7 = {
         url = "https://mcp.context7.com/mcp";
         headers = {
-          Authorization = "Bearer {env:CONTEXT7_API_KEY}";
+          Authorization = "Bearer \${CONTEXT7_API_KEY}";
         };
       };
       agent-browser = {

@@ -2,11 +2,8 @@
   config,
   pkgs,
   lib,
-  inputs,
   ...
 }: let
-  llmAgentsPkgs = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-
   agentBrowserProfile = "${config.xdg.stateHome}/agent-browser/profile";
   agentBrowserEnv = {
     AGENT_BROWSER_HEADED = "1";
@@ -22,7 +19,6 @@ in {
   };
 
   home.packages = [
-    llmAgentsPkgs.semble
     pkgs.agent-browser
     pkgs.chromium
     pkgs.ast-grep

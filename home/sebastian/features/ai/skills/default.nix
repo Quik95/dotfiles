@@ -58,7 +58,6 @@
       inherit catalog sources;
       allowlist = [
         "powershell-expert"
-        "semble"
         "typst-author"
         "agents-md-improver"
         "ast-grep"

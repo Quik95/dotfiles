@@ -69,21 +69,22 @@
           };
         };
       };
-      lsp = lib.mapAttrs' (name: server:
-        lib.nameValuePair (
-          if server.zedName != null
-          then server.zedName
-          else name
-        ) ({
-            binary = {
-              path = builtins.head server.command;
-              arguments = builtins.tail server.command;
-            };
-          }
-          // lib.optionalAttrs (server.settings != null) {
-            inherit (server) settings;
-          }))
-      (lib.filterAttrs (_: server: server.enableInZed) config.nixfiles.lsp.servers);
+      lsp =
+        lib.mapAttrs' (name: server:
+          lib.nameValuePair (
+            if server.zedName != null
+            then server.zedName
+            else name
+          ) ({
+              binary = {
+                path = builtins.head server.command;
+                arguments = builtins.tail server.command;
+              };
+            }
+            // lib.optionalAttrs (server.settings != null) {
+              inherit (server) settings;
+            }))
+        (lib.filterAttrs (_: server: server.enableInZed) config.nixfiles.lsp.servers);
       completions = {
         lsp_insert_mode = "replace";
       };

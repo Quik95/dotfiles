@@ -1246,16 +1246,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1792580937,
-        "narHash": "sha256-FMSQ6DSdXjAsWCD18wK2KE+fwuBsj3YbD3Y53kASq88=",
+        "lastModified": 1796936887,
+        "narHash": "sha256-zZHI+Rh8ifCxTNYhDGUFi74i0dkWMMbWUSNmFXa9pME=",
         "owner": "Muddyblack",
         "repo": "tidesi",
-        "rev": "3dc5da68e73f6ec3d3a44ebf26535dd6fe35e20c",
+        "rev": "2feb7597305ec6c52679f3a29618fff60f5e15ae",
         "type": "github"
       },
       "original": {
         "owner": "Muddyblack",
-        "ref": "v4.0.1",
         "repo": "tidesi",
         "type": "github"
       }

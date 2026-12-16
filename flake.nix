@@ -73,7 +73,7 @@
     };
 
     tidesi = {
-      url = "github:Muddyblack/tidesi/v4.0.1";
+      url = "github:Muddyblack/tidesi";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

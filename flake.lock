@@ -275,7 +275,7 @@
         "flake-compat": "flake-compat",
         "flake-parts": "flake-parts_2",
         "ghostty": "ghostty",
-        "git-hooks": "git-hooks",
+        "git-hooks": "git-hooks_2",
         "nix": "nix",
         "nixd": "nixd",
         "nixpkgs": [
@@ -493,6 +493,27 @@
       }
     },
     "git-hooks": {
+      "inputs": {
+        "flake-compat": [],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796777749,
+        "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
+        "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
+        "type": "github"
+      }
+    },
+    "git-hooks_2": {
       "inputs": {
         "flake-compat": [
           "gnome-ai-usage",
@@ -1003,6 +1024,7 @@
         "ast-grep-skill": "ast-grep-skill",
         "bigboss-skills": "bigboss-skills",
         "bootvine": "bootvine",
+        "git-hooks": "git-hooks",
         "gnome-ai-usage": "gnome-ai-usage",
         "home-manager": "home-manager",
         "humanizer-pl-skill": "humanizer-pl-skill",

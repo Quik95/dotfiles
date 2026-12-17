@@ -4,6 +4,7 @@
   lib,
   env,
   homeHosts,
+  preCommit,
 }:
 lib.mapAttrs' (
   hostname: _:
@@ -12,10 +13,7 @@ lib.mapAttrs' (
 )
 homeHosts
 // {
-  formatting = pkgs.runCommand "check-formatting" {} ''
-    ${pkgs.alejandra}/bin/alejandra --check --quiet ${self}
-    touch "$out"
-  '';
+  pre-commit = preCommit;
 
   actionlint =
     pkgs.runCommand "check-actionlint" {

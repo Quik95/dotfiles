@@ -135,6 +135,14 @@
       url = "git+https://codeberg.org/wvhulle/bootvine";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-compat.follows = "";
+      };
+    };
   };
 
   outputs = {
@@ -142,6 +150,7 @@
     nixpkgs,
     home-manager,
     nur,
+    git-hooks,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -153,6 +162,7 @@
       overlays = [nur.overlays.default];
     };
     wrapWithSecrets = import ./lib/wrap-with-secrets.nix {inherit pkgs lib;};
+    preCommit = import ./nix/git-hooks.nix {inherit self git-hooks system;};
     inherit (self) outputs;
     hosts = {
       sebastian-laptop-legion = {
@@ -194,10 +204,15 @@
       homeHosts;
 
     checks.${system} = import ./nix/checks.nix {
-      inherit self pkgs lib env homeHosts;
+      inherit self pkgs lib env homeHosts preCommit;
     };
 
     formatter.${system} = pkgs.alejandra;
+
+    devShells.${system}.default = pkgs.mkShellNoCC {
+      inherit (preCommit) shellHook;
+      packages = preCommit.enabledPackages;
+    };
 
     apps.${system} = import ./nix/apps.nix {
       inherit pkgs lib env;

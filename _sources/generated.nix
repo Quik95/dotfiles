@@ -31,10 +31,10 @@
   };
   syspeek = {
     pname = "syspeek";
-    version = "2.1.1";
+    version = "2.2.0";
     src = fetchTarball {
-      url = "https://github.com/prassamin/SysPeek/archive/refs/tags/v2.1.1.tar.gz";
-      sha256 = "sha256-sjN3j3JQq0RYEF+HVk3b7pDeJNaiFqQ7BZSqpidVolQ=";
+      url = "https://github.com/prassamin/SysPeek/archive/refs/tags/v2.2.0.tar.gz";
+      sha256 = "sha256-tfyrQEluGluY5/gvJcENDHxsPlcFLGm9ubhJxcXDlzk=";
     };
   };
 }

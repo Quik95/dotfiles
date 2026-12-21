@@ -40,7 +40,7 @@ in {
     mcpServers.context7 = lib.mkForce {
       command = lib.getExe' context7 "context7-mcp";
     };
-    context.AGENTS = config.nixfiles.ai.instructions.system;
+    context.AGENTS = config.nixfiles.ai.instructions;
     settings = {
       toolPermission = "always-proceed";
       artifactReviewPolicy = "always-proceed";

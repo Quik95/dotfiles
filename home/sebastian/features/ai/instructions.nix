@@ -7,7 +7,7 @@
     if config.desktop != null
     then config.desktop
     else "headless";
-  aiAgentsBaseInstruction = ''
+  aiAgentsInstruction = ''
     Current system: ${hostname} (NixOS unstable, x86_64-linux)
     Desktop environment: ${desktopName}
 
@@ -39,19 +39,6 @@
     Never print the password, read it into tool output, or include its value in prompts, logs, arguments, or environment variables.
     This access does not authorize destructive or unrelated actions.
   '';
-  aiAgentsSystemInstruction = ''
-    ${aiAgentsBaseInstruction}
-    ## Browser Automation
-
-    Use `agent-browser` for web automation. Run `agent-browser --help` for all commands.
-
-    Core workflow:
-
-    1. `agent-browser open <url>` - Navigate to page
-    2. `agent-browser snapshot -i` - Get interactive elements with refs (@e1, @e2)
-    3. `agent-browser click @e1` / `fill @e2 "text"` - Interact using refs
-    4. Re-snapshot after page changes
-  '';
 in {
   assertions = [
     {
@@ -60,9 +47,5 @@ in {
     }
   ];
 
-  # omp reads `base` because it uses its built-in Eval browser instead of agent-browser.
-  nixfiles.ai.instructions = {
-    base = aiAgentsBaseInstruction;
-    system = aiAgentsSystemInstruction;
-  };
+  nixfiles.ai.instructions = aiAgentsInstruction;
 }

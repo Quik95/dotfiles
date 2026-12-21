@@ -63,5 +63,5 @@ in {
     settings = null;
   };
 
-  home.file.".omp/agent/AGENTS.md".text = config.nixfiles.ai.instructions.base;
+  home.file.".omp/agent/AGENTS.md".text = config.nixfiles.ai.instructions;
 }

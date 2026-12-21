@@ -25,7 +25,7 @@ in {
     configDir = claudeConfigDir;
     mutableSettings = true;
     enableMcpIntegration = true;
-    context = config.nixfiles.ai.instructions.system;
+    context = config.nixfiles.ai.instructions;
     lspServers =
       lib.mapAttrs (_: s: {
         command = builtins.head s.command;

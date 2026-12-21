@@ -16,7 +16,7 @@
           inherit (server) command args env;
         }
     )
-    (removeAttrs config.programs.mcp.servers ["agent-browser"]);
+    config.programs.mcp.servers;
 
   ompMcpConfig = (pkgs.formats.json {}).generate "omp-mcp.json" {
     mcpServers =

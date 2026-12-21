@@ -54,6 +54,6 @@ in {
         ];
       };
     };
-    context = config.nixfiles.ai.instructions.system;
+    context = config.nixfiles.ai.instructions;
   };
 }

@@ -30,6 +30,8 @@
     text = builtins.readFile ./statusline.sh;
   };
 in {
+  home.packages = [pkgs.antigravity-hub];
+
   programs.antigravity-cli = {
     enable = true;
     package = antigravityWrapped;

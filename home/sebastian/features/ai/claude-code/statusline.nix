@@ -8,10 +8,8 @@
   llmAgentsPkgs = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 
   ccstatuslineSettings = {
-    version = 3;
+    version = 4;
     colorLevel = 3;
-    flexMode = "full-minus-40";
-    compactThreshold = 60;
     inheritSeparatorColors = false;
     globalBold = false;
     gitCacheTtlSeconds = 5;
@@ -24,30 +22,19 @@
           color = "cyan";
         }
         {
-          id = "21";
-          type = "custom-text";
-          customText = " (";
-          color = "cyan";
-        }
-        {
-          id = "20";
-          type = "thinking-effort";
-          rawValue = true;
-          color = "cyan";
-        }
-        {
-          id = "22";
-          type = "custom-text";
-          customText = ")";
-          color = "cyan";
-        }
-        {
           id = "2";
           type = "separator";
+          character = " ";
         }
         {
-          id = "10";
-          type = "context-bar";
+          id = "3";
+          type = "thinking-effort";
+          color = "cyan";
+          rawValue = true;
+          metadata = {
+            brackets = "()";
+            levelColors = "true";
+          };
         }
         {
           id = "4";
@@ -55,8 +42,7 @@
         }
         {
           id = "5";
-          type = "git-branch";
-          color = "magenta";
+          type = "context-bar";
         }
         {
           id = "6";
@@ -64,53 +50,109 @@
         }
         {
           id = "7";
+          type = "git-branch";
+          color = "magenta";
+          metadata = {hide = "no-git";};
+        }
+        {
+          id = "8";
+          type = "separator";
+        }
+        {
+          id = "9";
           type = "git-changes";
           color = "yellow";
+          metadata = {hide = "no-git,zero";};
         }
       ]
       [
         {
-          id = "11";
+          id = "10";
           type = "session-usage";
-          metadata = {display = "progress";};
+          metadata = {
+            display = "progress-short";
+            cursor = "true";
+            hide = "no-data,at-limit";
+          };
         }
         {
-          id = "18";
-          type = "custom-text";
-          customText = " ";
+          id = "11";
+          type = "separator";
+          character = " ";
+        }
+        {
+          id = "12";
+          type = "block-forecast";
+        }
+        {
+          id = "13";
+          type = "separator";
+          character = " ";
+        }
+        {
+          id = "14";
+          type = "block-limit-timer";
+          color = "red";
+        }
+        {
+          id = "15";
+          type = "separator";
+          character = " ";
         }
         {
           id = "16";
           type = "reset-timer";
-        }
-        {
-          id = "12";
-          type = "separator";
-        }
-        {
-          id = "13";
-          type = "weekly-usage";
-          metadata = {display = "progress";};
-        }
-        {
-          id = "19";
-          type = "custom-text";
-          customText = " ";
+          metadata = {hide = "no-data";};
         }
         {
           id = "17";
-          type = "weekly-reset-timer";
-        }
-        {
-          id = "14";
           type = "separator";
         }
         {
-          id = "15";
-          type = "vim-mode";
+          id = "18";
+          type = "weekly-usage";
+          metadata = {
+            display = "progress-short";
+            cursor = "true";
+            hide = "no-data";
+          };
+        }
+        {
+          id = "19";
+          type = "separator";
+          character = " ";
+        }
+        {
+          id = "20";
+          type = "weekly-limit-timer";
+          color = "red";
+        }
+        {
+          id = "21";
+          type = "separator";
+          character = " ";
+        }
+        {
+          id = "22";
+          type = "weekly-reset-timer";
+          metadata = {hide = "no-data";};
         }
       ]
-      []
+      [
+        {
+          id = "23";
+          type = "cache-timer";
+          metadata = {hide = "empty";};
+        }
+        {
+          id = "24";
+          type = "separator";
+        }
+        {
+          id = "25";
+          type = "last-cache-miss";
+        }
+      ]
     ];
     powerline = {
       enabled = false;

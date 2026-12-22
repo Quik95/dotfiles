@@ -16,10 +16,13 @@
     ./features/multimedia
   ];
 
-  nixfiles.hardware.nvidia.enable = true;
-
-  # Native 2560x1600 panel; default mpv cap is 1080p.
-  programs.mpv.config.ytdl-format = "(bestvideo[height<=1600][vcodec*=h264]+bestaudio)/(bestvideo[height<=1600][vcodec!*=vp9]+bestaudio)/(bestvideo[height<=1600]+bestaudio)/best[height<=1600]";
+  nixfiles.hardware = {
+    nvidia.enable = true;
+    display = {
+      width = 2560;
+      height = 1600;
+    };
+  };
 
   programs.plasma.input.touchpads = lib.mkIf (config.desktop == "plasma") [
     {

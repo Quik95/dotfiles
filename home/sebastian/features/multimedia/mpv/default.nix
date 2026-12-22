@@ -98,7 +98,8 @@
       deinterlace = "no";
 
       ytdl = true;
-      ytdl-format = lib.mkDefault "(bestvideo[height<=1080][vcodec*=h264]+bestaudio)/(bestvideo[height<=1080][vcodec!*=vp9]+bestaudio)/(bestvideo[height<=1080]+bestaudio)/best[height<=1080]";
+      # Skip --format so yt-dlp applies its own config (../yt-dlp.nix).
+      ytdl-format = "ytdl";
     };
 
     profiles = {

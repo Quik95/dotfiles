@@ -40,6 +40,7 @@
   networking.networkmanager.ensureProfiles.profiles = {
     plus-rpB8.connection.interface-name = "wlp4s0";
     t-mobile-0589.connection.interface-name = "wlp4s0";
+    ein-hungriges-gummibaerchen.connection.interface-name = "wlp4s0";
   };
 
   hardware.i2c.enable = true;

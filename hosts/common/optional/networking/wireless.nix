@@ -22,6 +22,11 @@
         sopsFile = ../../secrets/wifi-t-mobile-0589.env;
         mode = "0400";
       };
+      wifi-ein-hungriges-gummibaerchen = {
+        format = "dotenv";
+        sopsFile = ../../secrets/wifi-ein-hungriges-gummibaerchen.env;
+        mode = "0400";
+      };
     };
   };
 
@@ -29,6 +34,7 @@
     environmentFiles = [
       config.sops.secrets.wifi-plus-rpB8.path
       config.sops.secrets.wifi-t-mobile-0589.path
+      config.sops.secrets.wifi-ein-hungriges-gummibaerchen.path
     ];
 
     profiles.plus-rpB8 = {
@@ -61,6 +67,25 @@
       wifi-security = {
         key-mgmt = "sae";
         psk = "$WIFI_T_MOBILE_0589_PASSWORD";
+      };
+      ipv4.method = "auto";
+      ipv6.method = "auto";
+    };
+
+    profiles.ein-hungriges-gummibaerchen = {
+      connection = {
+        id = "Ein hungriges Gummibärchen";
+        uuid = "592388e3-c2b9-469d-b5de-7259d44c6743";
+        type = "wifi";
+        metered = 1;
+      };
+      wifi = {
+        mode = "infrastructure";
+        ssid = "Ein hungriges Gummibärchen";
+      };
+      wifi-security = {
+        key-mgmt = "sae";
+        psk = "$WIFI_EIN_HUNGRIGES_GUMMIBAERCHEN_PASSWORD";
       };
       ipv4.method = "auto";
       ipv6.method = "auto";

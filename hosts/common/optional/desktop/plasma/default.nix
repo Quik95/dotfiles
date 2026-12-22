@@ -40,7 +40,6 @@
 
   environment.systemPackages = [
     pkgs.kdePackages.ksshaskpass
-    pkgs.kdePackages.plasma-keyboard
     pkgs.kdePackages.kio-snapshot
   ];
   environment.sessionVariables.SSH_ASKPASS_REQUIRE = "prefer";

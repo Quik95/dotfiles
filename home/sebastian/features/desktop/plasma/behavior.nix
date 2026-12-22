@@ -1,4 +1,4 @@
-{
+{pkgs, ...}: {
   programs.plasma = {
     shortcuts = {
       kwin = {
@@ -38,12 +38,9 @@
         AdvancedMode = true;
         Stiffness = 50;
       };
-      # Use KDE's native virtual keyboard (plasma-keyboard, new in 6.7) as
-      # KWin's Wayland input method. Package in hosts/common/optional/desktop/plasma.
-      Wayland.InputMethod = "/run/current-system/sw/share/applications/org.kde.plasma.keyboard.desktop";
-      # The KWin script that feeds cursor positions to nekors
-      # (services.nekors, ./default.nix).
-      Plugins.nekorsEnabled = true;
+      # Use KDE's native virtual keyboard (plasma-keyboard, shipped by the NixOS
+      # plasma6 module) as KWin's Wayland input method; KWin has no default.
+      Wayland.InputMethod = "${pkgs.kdePackages.plasma-keyboard}/share/applications/org.kde.plasma.keyboard.desktop";
     };
 
     configFile.kcminputrc.Keyboard.NumLock = 0;

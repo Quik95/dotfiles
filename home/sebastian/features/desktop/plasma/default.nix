@@ -1,13 +1,10 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
 }: {
   imports = [
-    inputs.neko-rs.homeModules.nekors
-
     ../common
     ./appearance.nix
     ./baloo.nix
@@ -15,19 +12,12 @@
     ./dolphin.nix
     ./kdeconnect.nix
     ./locale.nix
+    ./nekors.nix
     ./panel.nix
     ./plasmoids
   ];
 
   desktop = "plasma";
-
-  # nekors draws through zwlr_layer_shell_v1, which mutter does not implement,
-  # and it is fed cursor positions by a KWin script (Plugins.nekorsEnabled in
-  # ./behavior.nix).
-  services.nekors = {
-    enable = true;
-    extraArgs = ["--scale" "1"];
-  };
 
   programs.plasma = {
     enable = true;

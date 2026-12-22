@@ -8,17 +8,10 @@
     pkg = pkgs.codex;
     binary = "codex";
     vars = {
-      CODEX_ZAI_API_KEY = config.sops.secrets."CODEX_ZAI_API_KEY".path;
       CONTEXT7_API_KEY = config.sops.secrets."CONTEXT7_API_KEY".path;
     };
   };
 in {
-  sops.secrets."CODEX_ZAI_API_KEY" = {
-    sopsFile = ../../secrets/env-secrets.yaml;
-    key = "CODEX_ZAI_API_KEY";
-    format = "yaml";
-  };
-
   home.sessionVariables.CODEX_HOME = "${config.xdg.configHome}/codex";
 
   programs.codex = {

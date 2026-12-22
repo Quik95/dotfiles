@@ -48,7 +48,8 @@ Check and app definitions live in [nix/checks.nix](nix/checks.nix), [nix/apps.ni
 
 - **Keep NixOS and Home Manager separate.** Never import Home Manager modules from NixOS modules.
 - **Never edit `hosts/*/hardware-configuration.nix` manually.** Regenerate hardware configs on the target host ([README.md](README.md#setup-on-a-fresh-installation)).
-- **Pair desktop trees and never branch on hostname.** Keep `hosts/common/optional/desktop/{plasma,gnome}` and `home/sebastian/features/desktop/{plasma,gnome}` in sync, and keep host-specific overrides out of shared modules.
+- **Pair desktop trees.** Keep `hosts/common/optional/desktop/{plasma,gnome}` and `home/sebastian/features/desktop/{plasma,gnome}` in sync.
+- **Never branch on hostname in reusable modules.** Keep host- and environment-specific values in host entry points (`hosts/<host>/`, `home/sebastian/<host>.nix`) and pass them to shared modules through explicit, typed capability options declared in `modules/`; subtree specifics live in [hosts/AGENTS.md](hosts/AGENTS.md) and [home/AGENTS.md](home/AGENTS.md).
 - **Keep secrets encrypted at rest and load them at runtime only.** Store SOPS files under `hosts/<host|common>/secrets/` or `home/<user>/secrets/`, never inline secrets in Nix or read them with `builtins.readFile`, and follow [.agents/secrets.md](.agents/secrets.md).
 - **Run root commands with the SOPS sudo secret.** Invoke root commands as `sudo -S -p "" -- <command> < "$HOME/.config/sops-nix/secrets/sudo-password"`; never print or expose the password, and do not treat access as authorization for destructive or unrelated actions ([.agents/secrets.md](.agents/secrets.md#sudo-access-for-ai-agents)).
 - **Nix formatting and style.** Use 2-space indentation, double quotes, kebab-case filenames, `default.nix` for directory module entry points, and `nix fmt` (`alejandra`).

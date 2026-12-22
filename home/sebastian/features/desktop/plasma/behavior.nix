@@ -34,7 +34,6 @@
         Number = 1;
       };
       Plugins.wobblywindowsEnabled = true;
-      # Match the Wobbly Windows settings from the second Plasma installation.
       "Effect-wobblywindows" = {
         AdvancedMode = true;
         Stiffness = 50;

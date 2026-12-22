@@ -19,14 +19,6 @@
 
     Never commit unless I explicitly ask in the current conversation. Leave changes uncommitted in the working tree.
 
-    ## Code Organization
-
-    - Co-locate companion files (helper scripts, patches, assets, sub-configs) in a dedicated directory with the module that owns them instead of leaving loose files alongside unrelated modules; avoid unnecessary single-file wrapper directories.
-    - Keep each feature self-contained: place feature-specific config, env vars, secrets, and integrations with the feature that owns them, and keep global/shared layers minimal.
-    - Split oversized or multi-concern files along clear functional boundaries (e.g. core settings vs keybindings, extensions, or layouts), without artificially fragmenting small, cohesive files.
-    - Avoid hidden dependencies between sibling features: extract shared capabilities into a common layer or expose an explicit, typed interface/option.
-    - Keep host- or environment-specific overrides out of reusable modules; pass them via entry points or explicit capability flags instead of branching on hostnames.
-
     ## Missing Programs
 
     If a command is not installed, run it ad hoc from nixpkgs with comma: `, <command> [args...]` (e.g. `, cowsay hi`).

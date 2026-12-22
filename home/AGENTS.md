@@ -49,4 +49,4 @@ Read shared defaults from `env` ([lib/env.nix](../lib/env.nix)) rather than hard
 }
 ```
 
-For user SOPS secrets (`~/.config/sops/age/keys.txt` in [sebastian/global/sops.nix](sebastian/global/sops.nix)) and `wrapWithSecrets`, see [.agents/secrets.md](../.agents/secrets.md). For `sources.<name>.{src,version}` and pinning external packages, see [.agents/external-sources.md](../.agents/external-sources.md).
+For user SOPS secrets (`~/.config/sops/age/keys.txt` in [sebastian/global/sops.nix](sebastian/global/sops.nix)) and `wrapWithSecrets`, see [docs/secrets.md](../docs/secrets.md). For `sources.<name>.{src,version}` and pinning external packages, see [docs/external-sources.md](../docs/external-sources.md).

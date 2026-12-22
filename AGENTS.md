@@ -10,8 +10,8 @@ Read the matching guide before editing its area:
 |---|---|
 | NixOS hosts, system modules, VM builds | [hosts/AGENTS.md](hosts/AGENTS.md) |
 | Home Manager profiles, features, Stylix, HM modules | [home/AGENTS.md](home/AGENTS.md) |
-| Secrets, SOPS files, `wrapWithSecrets`, `EnvironmentFile`, sudo rotation | [.agents/secrets.md](.agents/secrets.md) |
-| External packages, flake inputs, `nvfetcher.toml`, lockfile updates | [.agents/external-sources.md](.agents/external-sources.md) |
+| Secrets, SOPS files, `wrapWithSecrets`, `EnvironmentFile`, sudo rotation | [docs/secrets.md](docs/secrets.md) |
+| External packages, flake inputs, `nvfetcher.toml`, lockfile updates | [docs/external-sources.md](docs/external-sources.md) |
 | Adding hosts, switching desktops, fresh installation | [README.md](README.md) |
 
 ## Repository layout
@@ -23,7 +23,7 @@ modules/      Option-declaring modules exported as nixosModules and homeManagerM
 lib/          Shared constants and helpers passed via specialArgs/extraSpecialArgs (lib/env.nix, lib/wrap-with-secrets.nix)
 nix/          Flake checks and apps (nix/checks.nix, nix/apps.nix)
 _sources/     nvfetcher-generated source locks (regenerated from nvfetcher.toml; do not hand-edit)
-.agents/      JIT agent guides (.agents/secrets.md, .agents/external-sources.md)
+docs/      JIT agent guides (docs/secrets.md, docs/external-sources.md)
 ```
 
 ## Commands
@@ -57,4 +57,4 @@ Check and app definitions live in [nix/checks.nix](nix/checks.nix), [nix/apps.ni
 
 ## Editing these instructions
 
-Keep root `AGENTS.md` to standing orders needed in every session plus JIT links; place subtree-only rules in subtree `AGENTS.md` files and cross-cutting worked references in `.agents/`. Keep one home per fact, write current-state prose with one physical line per paragraph, reserve emphasis for clauses that change behavior, and use relative Markdown links without line numbers.
+Keep root `AGENTS.md` to standing orders needed in every session plus JIT links; place subtree-only rules in subtree `AGENTS.md` files and cross-cutting worked references in `docs/`. Keep one home per fact, write current-state prose with one physical line per paragraph, reserve emphasis for clauses that change behavior, and use relative Markdown links without line numbers.

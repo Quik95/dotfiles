@@ -5,16 +5,9 @@
   pkgs,
   ...
 }: let
+  cfg = config.nixfiles.omp;
+  yaml = pkgs.formats.yaml {};
   ompPackage = pkgs.omp;
-  # Puppeteer's downloaded Chromium is not patched for NixOS; use nixpkgs Chromium.
-  ompBrowserPackage = pkgs.chromium;
-  ompBrowserProfile = "${config.xdg.stateHome}/omp-browser/profile";
-  # omp exposes no profile setting; the trailing switch wins over omp's own
-  # --user-data-dir, so every launch reuses one persistent profile.
-  ompBrowser = pkgs.writeShellScript "omp-browser" ''
-    ${pkgs.coreutils}/bin/mkdir -p -- ${lib.escapeShellArg ompBrowserProfile}
-    exec ${lib.getExe ompBrowserPackage} "$@" --user-data-dir=${lib.escapeShellArg ompBrowserProfile}
-  '';
   # Install at launch rather than activation: PI_CODING_AGENT_DIR is a runtime choice.
   ompInstallRules = pkgs.writeShellScript "omp-install-rules" ''
     set -euo pipefail
@@ -31,8 +24,7 @@
     ];
     postBuild = ''
       wrapProgram "$out/bin/omp" \
-        --set PI_CONFIG_FILES "${config.xdg.configHome}/omp/home-manager.yml" \
-        --set-default PUPPETEER_EXECUTABLE_PATH "${ompBrowser}" \
+        ${lib.escapeShellArgs cfg.wrapperArgs} \
         --run '${ompInstallRules} || exit $?'
 
       ${lib.optionalString (pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform) ''
@@ -50,18 +42,74 @@ in {
   imports = [
     inputs.omp.homeManagerModules.default
 
-    ./settings.nix
+    ./browser.nix
     ./integrations.nix
-    ./presets.nix
+    ./models.nix
   ];
 
-  programs.omp = {
-    enable = true;
-    package = ompWrapped;
-    # OMP owns its mutable global config; Home Manager settings are a
-    # read-only overlay, so onboarding and /settings can persist their state.
-    settings = null;
+  options.nixfiles.omp = {
+    settings = lib.mkOption {
+      inherit (yaml) type;
+      default = {};
+      description = "Settings merged into the writable ~/.omp/agent/config.yml on activation.";
+    };
+    wrapperArgs = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [];
+      description = "Extra makeWrapper arguments for the omp binary.";
+    };
   };
 
-  home.file.".omp/agent/AGENTS.md".text = config.nixfiles.ai.instructions;
+  config = {
+    programs.omp = {
+      enable = true;
+      package = ompWrapped;
+      # The upstream module overwrites config.yml on every switch; merge instead below.
+      settings = null;
+    };
+
+    # Declared keys win on each switch; keys set at runtime (/settings, onboarding,
+    # /modelpreset save) survive, like programs.claude-code.mutableSettings.
+    home.activation.ompSettings = lib.hm.dag.entryAfter ["linkGeneration"] (
+      lib.hm.generators.mkImpureConfigMerger {
+        inherit pkgs;
+        format = "yaml";
+        empty = "{}";
+        jqOperation = "$dynamic * $static";
+        path = "${config.home.homeDirectory}/.omp/agent/config.yml";
+        staticSettings = yaml.generate "omp-config.yml" cfg.settings;
+        mode = "600";
+      }
+    );
+
+    nixfiles.omp.settings = {
+      memory.backend = "mnemopi";
+      astGrep.enabled = true;
+      python.interpreter = lib.getExe pkgs.python3;
+      composer.tokenRate = true;
+      display = {
+        cacheMissMarker = true;
+        showTurnTime = true;
+      };
+      advisor.enabled = false;
+      hideThinkingBlock = false;
+      startup.quiet = true;
+      statusLine = {
+        compactThinkingLevel = false;
+        transparent = true;
+        preset = "custom";
+        leftSegments = ["vim" "model" "mode" "path" "git" "pr"];
+        rightSegments = ["session_name" "token_total" "cache" "context_pct"];
+      };
+      theme.dark = "titanium";
+      terminal.showProgress = true;
+      tui = {
+        mouse = false;
+        vimMode = true;
+      };
+      update.auto = false;
+    };
+
+    home.file.".omp/agent/AGENTS.md".text = config.nixfiles.ai.instructions;
+  };
 }

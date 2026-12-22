@@ -28,20 +28,6 @@
         },
         "version": "4830785/1.1.6"
     },
-    "omp-model-presets": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "omp-model-presets",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "sha256": "sha256-wDYIO5UkgCI9+kYFrlzEIqlPCUs1enRvlSTt8Xo5aqA=",
-            "type": "tarball",
-            "url": "https://registry.npmjs.org/@ahrzb/omp-model-presets/-/omp-model-presets-0.12.0.tgz"
-        },
-        "version": "0.12.0"
-    },
     "syspeek": {
         "cargoLock": null,
         "date": null,

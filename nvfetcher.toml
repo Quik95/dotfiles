@@ -12,10 +12,6 @@ fetch.url = "https://addons.mozilla.org/firefox/downloads/file/$ver.xpi"
 src.github = "AdaCore/ada_language_server"
 fetch.tarball = "https://github.com/AdaCore/ada_language_server/releases/download/$ver/als-$ver-linux-x64.tar.gz"
 
-[omp-model-presets]
-src.cmd = "curl -fsL https://registry.npmjs.org/@ahrzb/omp-model-presets/latest | jq -r .version"
-fetch.tarball = "https://registry.npmjs.org/@ahrzb/omp-model-presets/-/omp-model-presets-$ver.tgz"
-
 [syspeek]
 src.github_tag = "prassamin/SysPeek"
 src.include_regex = "^v[0-9]+\\.[0-9]+\\.[0-9]+$"

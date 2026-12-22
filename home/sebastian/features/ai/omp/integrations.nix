@@ -19,15 +19,9 @@
     config.programs.mcp.servers;
 
   ompMcpConfig = (pkgs.formats.json {}).generate "omp-mcp.json" {
-    mcpServers =
-      ompMcpServers
-      // {
-        context7 =
-          ompMcpServers.context7
-          // {
-            headers.Authorization = "!printf 'Bearer %s' \"$(cat ${lib.escapeShellArg config.sops.secrets."CONTEXT7_API_KEY".path})\"";
-          };
-      };
+    mcpServers = lib.recursiveUpdate ompMcpServers {
+      context7.headers.Authorization = "!printf 'Bearer %s' \"$(cat ${lib.escapeShellArg config.sops.secrets."CONTEXT7_API_KEY".path})\"";
+    };
   };
 in {
   home.file.".omp/agent/mcp.json".source = ompMcpConfig;

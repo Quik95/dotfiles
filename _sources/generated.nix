@@ -21,14 +21,6 @@
       sha256 = "sha256-QLj+fQhnMH/bOZNx3J10m6ryN9V6l48eBSegwZkYOzQ=";
     };
   };
-  omp-model-presets = {
-    pname = "omp-model-presets";
-    version = "0.12.0";
-    src = fetchTarball {
-      url = "https://registry.npmjs.org/@ahrzb/omp-model-presets/-/omp-model-presets-0.12.0.tgz";
-      sha256 = "sha256-wDYIO5UkgCI9+kYFrlzEIqlPCUs1enRvlSTt8Xo5aqA=";
-    };
-  };
   syspeek = {
     pname = "syspeek";
     version = "2.2.0";

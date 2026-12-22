@@ -93,11 +93,6 @@
       flake = false;
     };
 
-    ast-grep-skill = {
-      url = "github:ast-grep/agent-skill";
-      flake = false;
-    };
-
     bigboss-skills = {
       url = "github:0xbigboss/claude-code";
       flake = false;

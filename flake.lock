@@ -20,22 +20,6 @@
         "type": "github"
       }
     },
-    "ast-grep-skill": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796921568,
-        "narHash": "sha256-ShhAUE04pn/Rj1L2B0z31fg6cO7V3vAzrYV8ub90QU4=",
-        "owner": "ast-grep",
-        "repo": "agent-skill",
-        "rev": "eeaf83b410a230308f611dccdb8c701c1c667e20",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ast-grep",
-        "repo": "agent-skill",
-        "type": "github"
-      }
-    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -1021,7 +1005,6 @@
     "root": {
       "inputs": {
         "agent-skills": "agent-skills",
-        "ast-grep-skill": "ast-grep-skill",
         "bigboss-skills": "bigboss-skills",
         "bootvine": "bootvine",
         "git-hooks": "git-hooks",

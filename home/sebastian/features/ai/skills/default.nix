@@ -25,11 +25,6 @@
         nameRegex = "agents-md-improver";
       };
     };
-    ast-grep = {
-      input = "ast-grep-skill";
-      subdir = "ast-grep/skills";
-      filter.maxDepth = 1;
-    };
     bigboss = {
       input = "bigboss-skills";
       subdir = ".claude/skills";
@@ -59,7 +54,6 @@
       allowlist = [
         "typst-author"
         "agents-md-improver"
-        "ast-grep"
         "nix-best-practices"
         "bash-defensive-patterns"
         "shellcheck-configuration"

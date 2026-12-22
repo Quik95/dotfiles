@@ -84,7 +84,6 @@ in {
 
     nixfiles.omp.settings = {
       memory.backend = "mnemopi";
-      astGrep.enabled = true;
       python.interpreter = lib.getExe pkgs.python3;
       composer.tokenRate = true;
       display = {

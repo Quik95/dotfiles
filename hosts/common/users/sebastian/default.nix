@@ -10,6 +10,6 @@ in {
     isNormalUser = true;
     description = "Sebastian Bartoszewicz";
     extraGroups = ifTheyExist ["networkmanager" "wheel" "i2c"];
-    openssh.authorizedKeys.keys = lib.splitString "\n" (lib.removeSuffix "\n" (builtins.readFile ../../../../home/sebastian/ssh.pub));
+    openssh.authorizedKeys.keys = lib.splitString "\n" (lib.removeSuffix "\n" (builtins.readFile ./ssh.pub));
   };
 }

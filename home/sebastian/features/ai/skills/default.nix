@@ -57,7 +57,6 @@
     selection = agentLib.selectSkills {
       inherit catalog sources;
       allowlist = [
-        "powershell-expert"
         "typst-author"
         "agents-md-improver"
         "ast-grep"

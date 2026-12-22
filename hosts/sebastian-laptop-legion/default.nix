@@ -37,7 +37,6 @@
   programs.nh.flake = "${env.homeDirectory}/Documents/dotfiles";
 
   networking.hostName = "sebastian-laptop-legion";
-  networking.networkmanager.ethernet.macAddress = "38:a7:46:3b:16:ed";
   networking.networkmanager.ensureProfiles.profiles = {
     plus-rpB8.connection.interface-name = "wlp4s0";
     t-mobile-0589.connection.interface-name = "wlp4s0";

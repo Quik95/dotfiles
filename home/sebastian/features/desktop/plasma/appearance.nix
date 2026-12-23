@@ -1,15 +1,52 @@
-let
+{pkgs, ...}: let
   purpleRainAccent = "128,91,181";
+
+  # plasma-manager leaves keys behind once they are no longer declared, so each
+  # theme sets the same options and switching back restores every one of them.
+  themes = {
+    breeze = {
+      theme = "breeze-dark";
+      colorScheme = "BreezeDark";
+      iconTheme = "breeze";
+      cursor.theme = "breeze_cursors";
+      soundTheme = "ocean";
+      widgetStyle = "Breeze";
+      splashScreen.theme = "org.kde.breeze.desktop";
+      windowDecorations = {
+        library = "org.kde.breeze";
+        theme = "Breeze";
+      };
+    };
+    oxygen = {
+      theme = "oxygen";
+      colorScheme = "OxygenDark";
+      iconTheme = "oxygen";
+      cursor.theme = "Oxygen_Black";
+      soundTheme = "oxygen";
+      widgetStyle = "oxygen";
+      splashScreen.theme = "org.kde.oxygen";
+      windowDecorations = {
+        library = "org.kde.oxygen";
+        theme = "Oxygen";
+      };
+    };
+  };
 in {
   stylix.targets.kde.enable = false;
 
+  home.packages = [
+    pkgs.kdePackages.oxygen
+    pkgs.kdePackages.oxygen-icons
+    pkgs.kdePackages.oxygen-sounds
+  ];
+
   programs.plasma = {
-    workspace = {
-      clickItemTo = "select";
-      theme = "breeze-dark";
-      colorScheme = "BreezeDark";
-      wallpaperPictureOfTheDay.provider = "bing";
-    };
+    workspace =
+      themes.oxygen
+      // {
+        clickItemTo = "select";
+        wallpaperPictureOfTheDay.provider = "bing";
+      };
 
     fonts = {
       general = {

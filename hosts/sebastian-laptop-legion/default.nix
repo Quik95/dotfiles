@@ -1,6 +1,7 @@
 {env, ...}: {
   imports = [
     ./hardware-configuration.nix
+    ./audio.nix
     ./boot.nix
     ./gpu.nix
     ./joystick-overrides.nix

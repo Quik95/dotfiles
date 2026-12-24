@@ -11,10 +11,6 @@
         f23 = "rightcontrol";
         "leftmeta+leftshift+f23" = "rightcontrol";
       };
-      # keyd grabs the keyboards, so the kernel sees SysRq only from its
-      # virtual device, and the built-in Fn+S macro drops Alt too early.
-      # Hold Ctrl+Alt+S, then press the SysRq command key.
-      settings."control+alt".s = "A-sysrq";
     };
   };
 

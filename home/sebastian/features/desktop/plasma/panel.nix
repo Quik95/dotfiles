@@ -2,7 +2,10 @@
   programs.plasma.panels = [
     {
       floating = true;
-      height = 32;
+      # At fractional scale KSvg rounds the panel background down, while KWin rounds
+      # the edge of maximized windows to nearest. At 1.35, 32 leaves a 1 px strip of
+      # wallpaper between them (42 px vs 43 px); 34 gives 46 px for both.
+      height = 34;
       location = "top";
       # `screen = "all"` depends on Plasma's screenCount at the moment the
       # startup script runs. If the external monitor is detected later, only

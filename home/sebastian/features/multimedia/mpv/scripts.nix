@@ -30,9 +30,6 @@ in {
         ffsubsync_path = "${pkgs.ffsubsync}/bin/ffsubsync";
         audio_subsync_tool = "ffsubsync";
       };
-      memo = {
-        H = "script-binding memo-history";
-      };
       playlistmanager = {
         prefer_titles = "all";
         youtube_dl_executable = "${pkgs.yt-dlp}/bin/yt-dlp";

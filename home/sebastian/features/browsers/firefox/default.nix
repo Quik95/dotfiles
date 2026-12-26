@@ -63,7 +63,7 @@
           # Network
           "network.trr.mode" = 3;
           "network.trr.uri" = "https://dns.quad9.net/dns-query";
-          "network.trr.bootstrapAddress" = "9.9.9.9";
+          "network.trr.bootstrapAddr" = "9.9.9.9";
           "network.dns.echconfig.enabled" = true;
 
           # UI improvements

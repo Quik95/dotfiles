@@ -60,7 +60,9 @@
 
     BS = "revert-seek";
 
-    F1 = "script-binding console/enable";
+    H = "script-binding memo-history";
+
+    F1 = "script-binding commands/open";
     F12 = ''af toggle "lavfi=[loudnorm=I=-22:TP=-1.5:LRA=2]"'';
   };
 }

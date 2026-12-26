@@ -72,7 +72,7 @@
       };
 
       rerere = {
-        enable = true;
+        enabled = true;
         autoupdate = true;
       };
     };

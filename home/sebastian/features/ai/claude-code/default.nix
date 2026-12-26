@@ -61,9 +61,6 @@ in {
       };
       permissions = {
         defaultMode = "bypassPermissions";
-        deny = [
-          "Read(/${config.sops.defaultSymlinkPath}/**)"
-        ];
       };
     };
   };

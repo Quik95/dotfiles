@@ -16,6 +16,12 @@
         default = 1080;
         description = "Vertical resolution of the primary display in pixels.";
       };
+
+      maxCount = lib.mkOption {
+        type = lib.types.ints.positive;
+        default = 1;
+        description = "Largest number of displays used at once, including the built-in one.";
+      };
     };
   };
 }

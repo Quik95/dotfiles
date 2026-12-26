@@ -1,4 +1,8 @@
 {
+  config,
+  lib,
+  ...
+}: {
   programs.plasma.panels = [
     {
       floating = true;
@@ -11,7 +15,8 @@
       # startup script runs. If the external monitor is detected later, only
       # the primary-screen panel is created and plasma-manager will not rerun
       # the script because the config hash did not change.
-      screen = [0 1];
+      # A panel for a display that is not connected waits until it appears.
+      screen = lib.range 0 (config.nixfiles.hardware.display.maxCount - 1);
       widgets = [
         "org.kde.plasma.kickoff"
         {
@@ -92,4 +97,40 @@
       ];
     }
   ];
+
+  # Any change to a desktop script makes plasma-manager recreate every panel,
+  # which resets the applets nested in the system tray, and its
+  # `systemTray.items.configs` is not implemented. Plasma scripting cannot reach
+  # those applets either, so write their config groups through the tray; the
+  # plasmashell restart that follows the panel script loads them.
+  programs.plasma.startup.desktopScript.tray_battery = {
+    priority = 3;
+    text = ''
+      let trays = 0;
+      let configured = 0;
+      panels().forEach((panel) => panel.widgets("org.kde.plasma.systemtray").forEach((tray) => {
+        trays++;
+        tray.currentConfigGroup = ["Applets"];
+        Array.from(tray.configGroups).forEach((id) => {
+          tray.currentConfigGroup = ["Applets", id];
+          if (tray.readConfig("plugin") != "org.kde.plasma.battery") return;
+          tray.currentConfigGroup = ["Applets", id, "Configuration", "General"];
+          tray.writeConfig("showPercentage", true);
+          configured++;
+        });
+      }));
+      print(trays > 0 && configured >= trays ? "ready" : "waiting");
+    '';
+    # The tray adds the battery applet asynchronously, once it sees PowerDevil on
+    # D-Bus, so retry for up to 10 s.
+    postCommands = ''
+      for _ in $(seq 20); do
+        if qdbus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
+          "$(cat ${config.xdg.dataHome}/plasma-manager/data/desktop_script_tray_battery.js)" | grep -q ready; then
+          break
+        fi
+        sleep 0.5
+      done
+    '';
+  };
 }

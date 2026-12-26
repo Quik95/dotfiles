@@ -22,8 +22,11 @@
       width = 2560;
       height = 1600;
       maxCount = 2;
+      scale = 1.35;
     };
   };
+
+  programs.btop.settings.disks_filter = "/home /swap";
 
   programs.plasma.input.touchpads = lib.mkIf (config.desktop == "plasma") [
     {

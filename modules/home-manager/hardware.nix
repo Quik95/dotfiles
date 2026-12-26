@@ -17,6 +17,12 @@
         description = "Vertical resolution of the primary display in pixels.";
       };
 
+      scale = lib.mkOption {
+        type = lib.types.numbers.positive;
+        default = 1;
+        description = "Scale of the primary display. The desktop keeps the actual scale as runtime state, so update this after changing it there.";
+      };
+
       maxCount = lib.mkOption {
         type = lib.types.ints.positive;
         default = 1;

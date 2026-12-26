@@ -1,4 +1,10 @@
-{lib, ...}: {
+{
+  config,
+  lib,
+  ...
+}: let
+  monitorIndexes = map toString (lib.range 0 (config.nixfiles.hardware.display.maxCount - 1));
+in {
   dconf.settings."org/gnome/shell/extensions/dash-to-panel" = {
     # Global fallback for every monitor; per-monitor panel-positions stays
     # empty so it applies to the laptop panel and the HDMI one alike.
@@ -20,10 +26,10 @@
     # still launches a new instance.
     middle-click-action = "QUIT";
     # Window list top-left, clock centered, every indicator box on the
-    # right, matching the stock bar. Keyed by monitor index (eDP-1 and
-    # HDMI-1); Dash to Panel falls back to the index when no serial entry
+    # right, matching the stock bar. Keyed by monitor index;
+    # Dash to Panel falls back to the index when no serial entry
     # exists.
-    panel-element-positions = builtins.toJSON (lib.genAttrs ["0" "1"] (_: [
+    panel-element-positions = builtins.toJSON (lib.genAttrs monitorIndexes (_: [
       {
         element = "showAppsButton";
         visible = false;

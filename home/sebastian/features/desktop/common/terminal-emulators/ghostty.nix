@@ -24,6 +24,14 @@ in {
 
   stylix.targets.ghostty.enable = true;
 
+  # GTK's GPU occlusion culling is a suspect for tab bar corruption:
+  # https://gitlab.gnome.org/GNOME/gtk/-/work_items/8523
+  # Workaround from https://gitlab.gnome.org/GNOME/gtk/-/work_items/8260
+  xdg.configFile."systemd/user/app-com.mitchellh.ghostty.service.d/gsk.conf".text = ''
+    [Service]
+    Environment=GSK_GPU_DISABLE=occlusion
+  '';
+
   programs.ghostty = {
     enable = true;
     enableFishIntegration = true;

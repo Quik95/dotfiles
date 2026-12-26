@@ -59,7 +59,6 @@ in {
   # interval and switches to triple buffering, which falls into 30 Hz. With VRAM
   # locked: max 6 ms, no drops, no measurable idle power difference (11-12 W).
   # Skipped in hybrid mode (eDP on amdgpu), where the dGPU should reach D3cold.
-  # See docs/plasma-hdmi-nvidia-frame-pacing.md.
   # Started when nvidia-drm registers its card (module load time varies) and again
   # after resume. Connectors appear right after the card, hence the short wait.
   services.udev.extraRules = ''

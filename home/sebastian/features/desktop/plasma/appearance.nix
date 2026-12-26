@@ -1,4 +1,8 @@
-{pkgs, ...}: let
+{
+  config,
+  pkgs,
+  ...
+}: let
   purpleRainAccent = "128,91,181";
 
   # plasma-manager leaves keys behind once they are no longer declared, so each
@@ -39,6 +43,18 @@ in {
     pkgs.kdePackages.oxygen-icons
     pkgs.kdePackages.oxygen-sounds
   ];
+
+  # plasma-manager sets the wallpaper once, on the screens connected at that
+  # moment; a screen first seen later gets Plasma's default. Repeat it at login.
+  # `runAlways` on the desktop script itself would recreate the panels every time.
+  programs.plasma.startup.startupScript.wallpaper_new_screens = {
+    priority = 4;
+    runAlways = true;
+    text = ''
+      qdbus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
+        "$(cat ${config.xdg.dataHome}/plasma-manager/data/desktop_script_wallpaper_potd.js)"
+    '';
+  };
 
   programs.plasma = {
     workspace =

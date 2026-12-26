@@ -1,15 +1,12 @@
 {
   pkgs,
   config,
+  lib,
   ...
 }: let
   isPlasma = config.desktop == "plasma";
   gpgHome = "${config.xdg.dataHome}/gnupg";
 in {
-  imports = [
-    ./preseed.nix
-  ];
-
   home.sessionVariables.GNUPGHOME = gpgHome;
 
   sops.secrets = {
@@ -52,6 +49,11 @@ in {
       then pkgs.pinentry-qt
       else pkgs.pinentry-gnome3;
   };
+
+  # pinentry-qt ignores the Secret Service on KDE unless this is set. KWallet, unlocked by PAM
+  # at login, then supplies saved passphrases whenever the agent's cache expires.
+  systemd.user.services.gpg-agent.Service.Environment =
+    lib.mkIf isPlasma ["PINENTRY_KDE_USE_WALLET=1"];
 
   systemd.user.services.gpg-import-keys = {
     Unit = {

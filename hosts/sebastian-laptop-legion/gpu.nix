@@ -74,8 +74,10 @@ in {
       ExecCondition = pkgs.writeShellScript "nvidia-drives-edp" ''
         shopt -s nullglob
         for ((i = 0; i < 50; i++)); do
-          edp=(/sys/bus/pci/devices/0000:01:00.0/drm/card*/card*-eDP-*)
-          ((''${#edp[@]})) && exit 0
+          # The dGPU exposes an eDP connector in hybrid mode too, but disconnected.
+          for status in /sys/bus/pci/devices/0000:01:00.0/drm/card*/card*-eDP-*/status; do
+            [[ $(<"$status") == connected ]] && exit 0
+          done
           ${pkgs.coreutils}/bin/sleep 0.1
         done
         exit 1

@@ -54,7 +54,7 @@
         turnOffDisplay = {
           idleTimeout = 180;
         };
-        whenLaptopLidClosed = "turnOffScreen";
+        whenLaptopLidClosed = "sleep";
         inhibitLidActionWhenExternalMonitorConnected = true;
       };
       battery = {

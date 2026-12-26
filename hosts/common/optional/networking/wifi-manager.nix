@@ -30,6 +30,10 @@
       fi
     }
 
+    # Present only while WiFi is off because of this script. NetworkManager keeps
+    # the radio state across reboots, so the marker has to survive them too.
+    marker="$STATE_DIRECTORY/disabled-by-ethernet"
+
     sync_wifi_state() {
       local desired=$(desired_wifi_state)
       local current=$(get_wifi_state)
@@ -37,10 +41,15 @@
       if [ "$desired" = "disabled" ] && [ "$current" = "enabled" ]; then
         echo "Ethernet connected → disabling WiFi"
         ${pkgs.networkmanager}/bin/nmcli radio wifi off
+        touch "$marker"
+      elif [ "$desired" = "enabled" ] && [ "$current" = "disabled" ] && [ ! -e "$marker" ]; then
+        echo "No ethernet, but WiFi was turned off manually → leaving it off"
       elif [ "$desired" = "enabled" ] && [ "$current" = "disabled" ]; then
         echo "No ethernet → enabling WiFi"
         ${pkgs.networkmanager}/bin/nmcli radio wifi on
+        rm -f "$marker"
       else
+        [ "$current" = "disabled" ] || rm -f "$marker"
         echo "WiFi state already correct ($([ "$current" = "enabled" ] && echo "on" || echo "off"))"
       fi
     }
@@ -59,6 +68,7 @@ in {
       Type = "oneshot";
       ExecStart = "${wifiManagerSync}";
       RemainAfterExit = false;
+      StateDirectory = "wifi-manager";
     };
   };
 

@@ -26,10 +26,7 @@
       NetworkPrediction = true;
       DisableAppUpdate = true;
       DisplayBookmarksToolbar = "newtab";
-      Searchbar = "unified";
-      Spellcheck = {
-        Languages = ["pl" "en-GB"];
-      };
+      SearchBar = "unified";
     };
 
     profiles.default = {
@@ -49,7 +46,6 @@
 
           # Performance
           "gfx.webrender.all" = true;
-          "media.ffmpeg.vaapi.enabled" = true;
           "media.hardware-video-decoding.force-enabled" = true;
 
           # Wayland-specific improvements
@@ -73,7 +69,7 @@
           "browser.tabs.warnOnCloseOtherTabs" = false;
           "browser.download.useDownloadDir" = false;
           "browser.toolbars.bookmarks.showOtherBookmarks" = false;
-          "sidebar.visibility" = "hide-sidebar-button";
+          "sidebar.visibility" = "hide-launcher";
 
           # Address bar suggestions
           "browser.urlbar.suggest.bookmark" = true;
@@ -82,7 +78,7 @@
           "browser.urlbar.suggest.topsites" = true;
           "browser.urlbar.suggest.engines" = true;
           "browser.urlbar.suggest.quicksuggest.sponsored" = false;
-          "browser.urlbar.suggest.quicksuggest.nonsponsored" = false;
+          "browser.urlbar.suggest.quicksuggest.all" = false;
 
           # Mouse gestures
           "ui.context_menus.after_mouseup" = true;

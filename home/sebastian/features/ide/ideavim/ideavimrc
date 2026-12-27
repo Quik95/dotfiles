@@ -19,7 +19,7 @@ set which-key
 
 let mapleader=" "
 
-nnoremap \e :e ~/.ideavimrc<CR>
+nnoremap \e :e ~/.config/ideavim/ideavimrc<CR>
 nnoremap \r :action IdeaVim.ReloadVimRc.reload<CR>
 
 map <leader>dd :action ToggleDistractionFreeMode<CR>
@@ -72,16 +72,13 @@ nnoremap <leader>ms :action MakeStatic<CR>
 nnoremap <leader>ed :action ShowErrorDescription<CR>
 nnoremap <leader>ti :action ExpressionTypeInfo<CR>
 nnoremap <leader>pi :action ParameterInfo<CR>
-nnoremap <leader>ti :action ExpressionTypeInfo<CR>
-nnoremap <leader>pi :action ParameterInfo<CR>
 
-nnoremap <leader>sw :SurroundWith<CR>
+nnoremap <leader>sw :action SurroundWith<CR>
 nnoremap <CR><CR> :action ShowIntentionActions<CR>
 
 " AI actions
-inoremap <S-A-Bslash> :action CallInlineCompletionAction<CR>
-inoremap <A-l> :action InsertInlineCompletionAction<CR>
-map <A-l> :action dev.sweep.assistant.autocomplete.edit.AcceptEditCompletionAction<CR>
+" :action would be typed as text in insert mode; <Action> needs a recursive map
+imap <S-A-Bslash> <Action>(CallInlineCompletionAction)
 
 nnoremap s :action flash.search<CR>
 

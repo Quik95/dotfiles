@@ -87,9 +87,6 @@ in {
       // (mkAssociations videoMimes mediaPlayer)
       // {
         "text/plain" = plainTextEditor;
-        "web-browser" = browser;
-        "x-scheme-handler/jetbrains" = ["jetbrains-toolbox.desktop"];
-        "x-scheme-handler/fleet" = ["jetbrains-toolbox.desktop"];
         "application/pdf" = pdfViewer;
         "inode/directory" = fileManager;
       };

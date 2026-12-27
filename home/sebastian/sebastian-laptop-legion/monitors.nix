@@ -54,13 +54,13 @@ in
               x = 0;
               y = 0;
               scale = laptopScale;
+              primary = "yes";
               monitor = laptop;
             }
             {
               x = 2048;
               y = 80;
               scale = 1;
-              primary = "yes";
               monitor = external;
             }
           ];

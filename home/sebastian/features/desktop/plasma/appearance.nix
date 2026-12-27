@@ -5,6 +5,10 @@
 }: let
   purpleRainAccent = "128,91,181";
 
+  oxygen = pkgs.kdePackages.oxygen.overrideAttrs (old: {
+    patches = (old.patches or []) ++ [./patches/oxygen-splash-bottom-rect.patch];
+  });
+
   # plasma-manager leaves keys behind once they are no longer declared, so each
   # theme sets the same options and switching back restores every one of them.
   themes = {
@@ -39,7 +43,7 @@ in {
   stylix.targets.kde.enable = false;
 
   home.packages = [
-    pkgs.kdePackages.oxygen
+    oxygen
     pkgs.kdePackages.oxygen-icons
     pkgs.kdePackages.oxygen-sounds
   ];

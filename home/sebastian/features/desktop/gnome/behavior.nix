@@ -3,6 +3,8 @@
   lib,
   ...
 }: {
+  home.packages = [pkgs.smile];
+
   dconf.settings = {
     "org/gnome/desktop/input-sources" = {
       # Matches the Plasma keyboard layout (../plasma/behavior.nix)

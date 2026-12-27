@@ -43,17 +43,7 @@
         }
         {
           name = "org.muddyblack.tidesi";
-          config.General = {
-            claudeEnabled = true;
-            openaiEnabled = true;
-            sessionsEnabled = false;
-            antigravityEnabled = false;
-            kiroEnabled = false;
-            grokEnabled = false;
-            pinnedTab = "claude,openai";
-            pollIntervalSec = 60;
-            useThemeAccent = true;
-          };
+          config.General.pinnedTab = "claude,openai";
         }
         "org.kde.plasma.marginsseparator"
         {

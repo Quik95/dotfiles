@@ -38,10 +38,6 @@
       name = "Open emoji picker";
     };
 
-    "org/gnome/desktop/default-applications" = {
-      terminal = "ghostty";
-    };
-
     "org/gnome/desktop/interface" = {
       accent-color = "pink";
       show-battery-percentage = true;
@@ -70,7 +66,7 @@
         "firefox.desktop"
         "mpv.desktop"
         "dev.zed.Zed.desktop"
-        "net.nokyan.Resources.desktop"
+        "org.gnome.Resources.desktop"
         "org.gnome.TextEditor.desktop"
       ];
     };

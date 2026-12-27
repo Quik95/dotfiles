@@ -97,6 +97,7 @@ function parseConfigurations(xml) {
         return {
             layoutMode: element(configuration, 'layoutmode') === 'physical' ? 2 : 1,
             logicalMonitors,
+            allEnabled: disabled.length === 0,
             specs: [
                 ...logicalMonitors.flatMap(logical => logical.monitors.map(monitor => monitor.spec)),
                 ...disabled,
@@ -119,7 +120,7 @@ function findMode(connectedMonitor, monitor) {
 
 function joinedLayout(configurations, connected) {
     const configuration = configurations.find(candidate =>
-        candidate.specs.length === connected.size &&
+        candidate.allEnabled && candidate.specs.length === connected.size &&
         candidate.specs.every(spec => connected.has(specKey(spec))));
     if (!configuration)
         return null;

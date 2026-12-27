@@ -3,11 +3,9 @@
   lib,
   ...
 }: let
-  customPkgs = import ./packages.nix {inherit pkgs lib;};
+  customPkgs = import ./packages.nix {inherit pkgs;};
   inherit
     (customPkgs)
-    gcampaxFromBundle
-    gcampaxExtension
     compactSystemMonitor
     storedDisplaySwitcher
     ;
@@ -100,7 +98,7 @@
       };
     }
     {
-      pkg = gcampaxExtension "launch-new-instance" launch-new-instance;
+      pkg = launch-new-instance;
       enabled = true;
     }
     {
@@ -122,7 +120,7 @@
       enabled = false;
     }
     {
-      pkg = gcampaxExtension "drive-menu" removable-drive-menu;
+      pkg = removable-drive-menu;
       enabled = true;
     }
     {
@@ -156,8 +154,7 @@ in {
   ];
 
   warnings =
-    lib.optional (!gcampaxFromBundle) "extensions: GNOME Shell is now ${pkgs.gnome-shell.version}; the gcampax extensions come from extensions.gnome.org again, remove `gcampaxFromBundle`/`gcampaxExtension`."
-    ++ lib.optional (!popupBlurBroken) "extensions: Blur my Shell is now ${pkgs.gnomeExtensions.blur-my-shell.version} and popup blur is back on; if quick settings show no square box behind them, remove `popupBlurBroken` and the blur-my-shell/popup setting.";
+    lib.optional (!popupBlurBroken) "extensions: Blur my Shell is now ${pkgs.gnomeExtensions.blur-my-shell.version} and popup blur is back on; if quick settings show no square box behind them, remove `popupBlurBroken` and the blur-my-shell/popup setting.";
 
   dconf.settings =
     mkDconfSettings enabledExtensions

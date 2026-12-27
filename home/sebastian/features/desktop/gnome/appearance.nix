@@ -17,6 +17,8 @@
   # The stale ~/.config/gtk-{3,4}.0/settings.ini Plasma wrote still names
   # "breeze" / "breeze_cursors" and outranks gsettings for GTK apps, so own
   # those files here instead of leaving them behind.
+  xdg.configFile."gtk-3.0/settings.ini".force = true;
+  xdg.configFile."gtk-4.0/settings.ini".force = true;
   gtk = {
     enable = true;
     iconTheme = {

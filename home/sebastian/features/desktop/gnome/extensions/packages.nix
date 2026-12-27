@@ -1,39 +1,12 @@
-{
-  pkgs,
-  lib,
-}: let
-  # The gcampax extensions on extensions.gnome.org track the next shell
-  # release (51 while nixpkgs ships shell 50), so GNOME marks them out of
-  # date. Until nixpkgs ships shell 51, take the copies bundled with
-  # gnome-shell-extensions, which match the shell, one directory at a time so
-  # the others stay out of the profile. From 51 on this falls back to the
-  # extensions.gnome.org package by itself and a warning asks to drop it.
-  gcampaxFromBundle = lib.versionOlder pkgs.gnome-shell.version "51";
-  gcampaxExtension = name: fallback:
-    if gcampaxFromBundle
-    then let
-      uuid = "${name}@gnome-shell-extensions.gcampax.github.com";
-      base = pkgs.gnome-shell-extensions;
-    in
-      pkgs.runCommand "gnome-shell-extension-${name}-${base.version}" {
-        inherit (base) meta;
-        passthru.extensionUuid = uuid;
-      } ''
-        mkdir -p $out/share/gnome-shell/extensions
-        # -L: schemas/ holds relative symlinks into share/gsettings-schemas, outside the copied directory.
-        cp -rL ${base}/share/gnome-shell/extensions/${uuid} $out/share/gnome-shell/extensions/
-      ''
-    else fallback;
-
+{pkgs}: let
   # GNOME caps the right panel box at half the bar, and with every indicator
   # there the network figures got squeezed into "0.1 …". Upstream always adds
   # the monitor to the right box, so place it in the left one, right after the
   # hidden Activities button. Upstream also gives every stat 6px of side
   # padding and a 3em label; tighten those too. Both edits rewrite a
-  # copy instead of overriding the package, which would rebuild all of
-  # gnome-shell-extensions.
+  # copy instead of overriding the package.
   compactSystemMonitor = let
-    base = gcampaxExtension "system-monitor" pkgs.gnomeExtensions.system-monitor;
+    base = pkgs.gnomeExtensions.system-monitor;
   in
     pkgs.runCommand "${base.name}-compact" {
       inherit (base) meta;
@@ -68,8 +41,6 @@
     '';
 in {
   inherit
-    gcampaxFromBundle
-    gcampaxExtension
     compactSystemMonitor
     storedDisplaySwitcher
     ;

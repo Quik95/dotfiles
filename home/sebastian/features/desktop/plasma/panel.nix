@@ -125,15 +125,19 @@
       print(trays > 0 && configured >= trays ? "ready" : "waiting");
     '';
     # The tray adds the battery applet asynchronously, once it sees PowerDevil on
-    # D-Bus, so retry for up to 10 s.
+    # D-Bus, so retry for up to 10 s. If it never shows up, the last test fails
+    # and plasma-manager runs the script again at the next login.
     postCommands = ''
+      tray_ready=0
       for _ in $(seq 20); do
         if qdbus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
           "$(cat ${config.xdg.dataHome}/plasma-manager/data/desktop_script_tray_battery.js)" | grep -q ready; then
+          tray_ready=1
           break
         fi
         sleep 0.5
       done
+      [ "$tray_ready" -eq 1 ]
     '';
   };
 }

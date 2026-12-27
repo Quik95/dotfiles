@@ -85,15 +85,11 @@ in {
         };
       };
       lsp =
-        lib.mapAttrs' (name: server:
-          lib.nameValuePair (
-            if server.zedName != null
-            then server.zedName
-            else name
-          ) ({
+        lib.mapAttrs' (_: server:
+          lib.nameValuePair server.zedName ({
               binary = {
-                path = builtins.head server.command;
-                arguments = builtins.tail server.command;
+                path = server.executable;
+                arguments = server.args;
               };
             }
             // lib.optionalAttrs (server.settings != null) {

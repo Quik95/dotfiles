@@ -1,14 +1,25 @@
 {lib, ...}: {
   options.nixfiles.lsp.servers = lib.mkOption {
-    type = lib.types.attrsOf (lib.types.submodule {
+    type = lib.types.attrsOf (lib.types.submodule ({
+      name,
+      config,
+      ...
+    }: {
       options = {
         package = lib.mkOption {
           type = lib.types.package;
           description = "Language server package to install.";
         };
-        command = lib.mkOption {
+        executable = lib.mkOption {
+          type = lib.types.str;
+          default = lib.getExe config.package;
+          defaultText = lib.literalExpression "lib.getExe package";
+          description = "Path of the language server executable.";
+        };
+        args = lib.mkOption {
           type = lib.types.listOf lib.types.str;
-          description = "Command and arguments used to launch the language server.";
+          default = [];
+          description = "Arguments used to launch the language server.";
         };
         enableInZed = lib.mkOption {
           type = lib.types.bool;
@@ -16,9 +27,10 @@
           description = "Whether to expose this server in Zed's LSP configuration.";
         };
         zedName = lib.mkOption {
-          type = lib.types.nullOr lib.types.str;
-          default = null;
-          description = "Override the server key name used in Zed (defaults to the attribute name).";
+          type = lib.types.str;
+          default = name;
+          defaultText = lib.literalMD "the attribute name";
+          description = "Server key name used in Zed.";
         };
         extensionToLanguage = lib.mkOption {
           type = lib.types.attrsOf lib.types.str;
@@ -36,7 +48,7 @@
           description = "Whether the server runs as a linter (used by omp).";
         };
       };
-    });
+    }));
     default = {};
     description = "Shared LSP server definitions consumed by editors and AI coding agents.";
   };

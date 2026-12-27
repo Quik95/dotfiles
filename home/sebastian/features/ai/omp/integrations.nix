@@ -30,8 +30,8 @@ in {
     servers =
       lib.mapAttrs (_: server:
         {
-          command = builtins.head server.command;
-          args = builtins.tail server.command;
+          command = server.executable;
+          inherit (server) args;
           fileTypes = builtins.attrNames server.extensionToLanguage;
           rootMarkers = ["."];
         }

@@ -20,7 +20,6 @@ in {
     # Zed's Ada extension reads `lsp.als` for both its Ada and GPR servers.
     als = {
       package = ada-language-server;
-      command = [(lib.getExe ada-language-server)];
       extensionToLanguage = {
         ".adb" = "ada";
         ".ads" = "ada";
@@ -29,7 +28,7 @@ in {
     };
     bashls = {
       package = pkgs.bash-language-server;
-      command = [(lib.getExe pkgs.bash-language-server) "start"];
+      args = ["start"];
       enableInZed = false;
       extensionToLanguage = {
         ".sh" = "shellscript";
@@ -40,7 +39,7 @@ in {
     };
     clangd = {
       package = pkgs.clang-tools;
-      command = ["${pkgs.clang-tools}/bin/clangd"];
+      executable = "${pkgs.clang-tools}/bin/clangd";
       extensionToLanguage = {
         ".c" = "c";
         ".h" = "c";
@@ -54,8 +53,8 @@ in {
     };
     roslyn = {
       package = pkgs.roslyn-ls;
-      command = [
-        "${pkgs.roslyn-ls}/bin/Microsoft.CodeAnalysis.LanguageServer"
+      executable = "${pkgs.roslyn-ls}/bin/Microsoft.CodeAnalysis.LanguageServer";
+      args = [
         "--stdio"
         "--logLevel"
         "Information"
@@ -69,7 +68,7 @@ in {
     };
     superhtml = {
       package = pkgs.superhtml;
-      command = [(lib.getExe pkgs.superhtml) "lsp"];
+      args = ["lsp"];
       enableInZed = false;
       extensionToLanguage = {
         ".html" = "html";
@@ -79,7 +78,7 @@ in {
     };
     vscode-json-language-server = {
       package = pkgs.vscode-json-languageserver;
-      command = [(lib.getExe pkgs.vscode-json-languageserver) "--stdio"];
+      args = ["--stdio"];
       zedName = "json-language-server";
       extensionToLanguage = {
         ".json" = "json";
@@ -88,7 +87,6 @@ in {
     };
     nixd = {
       package = pkgs.nixd;
-      command = [(lib.getExe pkgs.nixd)];
       settings.nixd.formatting.command = ["${pkgs.alejandra}/bin/alejandra" "--"];
       extensionToLanguage = {
         ".nix" = "nix";
@@ -96,7 +94,8 @@ in {
     };
     basedpyright = {
       package = pkgs.basedpyright;
-      command = ["${pkgs.basedpyright}/bin/basedpyright-langserver" "--stdio"];
+      executable = "${pkgs.basedpyright}/bin/basedpyright-langserver";
+      args = ["--stdio"];
       extensionToLanguage = {
         ".py" = "python";
         ".pyi" = "python";
@@ -104,7 +103,7 @@ in {
     };
     ruff = {
       package = pkgs.ruff;
-      command = [(lib.getExe pkgs.ruff) "server"];
+      args = ["server"];
       isLinter = true;
       extensionToLanguage = {
         ".py" = "python";
@@ -113,14 +112,13 @@ in {
     };
     rust-analyzer = {
       package = pkgs.rust-analyzer;
-      command = [(lib.getExe pkgs.rust-analyzer)];
       extensionToLanguage = {
         ".rs" = "rust";
       };
     };
     tinymist = {
       package = pkgs.tinymist;
-      command = [(lib.getExe pkgs.tinymist) "lsp"];
+      args = ["lsp"];
       extensionToLanguage = {
         ".typ" = "typst";
         ".typc" = "typst";
@@ -128,7 +126,7 @@ in {
     };
     vtsls = {
       package = pkgs.vtsls;
-      command = [(lib.getExe pkgs.vtsls) "--stdio"];
+      args = ["--stdio"];
       extensionToLanguage = {
         ".ts" = "typescript";
         ".tsx" = "typescriptreact";
@@ -142,7 +140,6 @@ in {
     };
     zls = {
       package = pkgs.zls;
-      command = [(lib.getExe pkgs.zls)];
       extensionToLanguage = {
         ".zig" = "zig";
         ".zon" = "zig";
@@ -150,7 +147,7 @@ in {
     };
     terraform-ls = {
       package = pkgs.terraform-ls;
-      command = [(lib.getExe pkgs.terraform-ls) "serve"];
+      args = ["serve"];
       extensionToLanguage = {
         ".tf" = "terraform";
         ".tfvars" = "terraform-vars";
@@ -159,7 +156,6 @@ in {
     # Zed's dependency-version helper has no standalone language mapping.
     package-version-server = {
       package = pkgs.package-version-server;
-      command = [(lib.getExe pkgs.package-version-server)];
       extensionToLanguage = {};
     };
   };

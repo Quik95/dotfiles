@@ -28,9 +28,8 @@ in {
     context = config.nixfiles.ai.instructions;
     lspServers =
       lib.mapAttrs (_: s: {
-        command = builtins.head s.command;
-        args = builtins.tail s.command;
-        inherit (s) extensionToLanguage;
+        command = s.executable;
+        inherit (s) args extensionToLanguage;
       })
       (lib.filterAttrs (_: s: s.extensionToLanguage != {}) config.nixfiles.lsp.servers);
 

@@ -109,7 +109,31 @@ sudo install -Dm600 "<backup-path>/key.txt" "/var/lib/sops-nix/key.txt"
 install -Dm600 "<backup-path>/keys.txt" "$HOME/.config/sops/age/keys.txt"
 ```
 
-### 3) Generate `hardware-configuration.nix` for the new host
+### 3) Restore the Secure Boot keys from backup
+
+Hosts with `boot.loader.limine.secureBoot.enable` (`sebastian-laptop-legion`)
+need the sbctl keys in `/var/lib/sbctl` before activation; without that
+directory the bootloader installation fails. Skip this step on other hosts.
+
+```bash
+sudo mkdir -p /var/lib/sbctl
+sudo cp -rT "<backup-path>/sbctl" /var/lib/sbctl
+sudo chown -R root:root /var/lib/sbctl
+sudo chmod -R go-rwx /var/lib/sbctl/keys
+```
+
+Without a backup, turn Secure Boot off, put the firmware in Setup Mode, then
+create and enroll new keys. `-m -f` keeps the Microsoft certificates, which
+Windows needs, and the firmware vendor's own:
+
+```bash
+sudo nix run nixpkgs#sbctl -- create-keys
+sudo nix run nixpkgs#sbctl -- enroll-keys -m -f
+```
+
+Turn Secure Boot back on in the firmware after activating the system in step 5.
+
+### 4) Generate `hardware-configuration.nix` for the new host
 
 Create the new host's directory (`new-host` in this example), then generate its
 hardware configuration. Do not manually replace an existing host's file.
@@ -120,7 +144,7 @@ sudo nixos-generate-config --show-hardware-config > hosts/new-host/hardware-conf
 
 Make sure `hosts/new-host/default.nix` imports this file.
 
-### 4) Validate and activate
+### 5) Validate and activate
 
 These commands use the existing host `sebastian-laptop-legion`. For a new host,
 replace that name with the corresponding entry in `hosts` in `flake.nix`:

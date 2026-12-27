@@ -9,7 +9,7 @@
   exportCmd =
     lib.concatStringsSep "; "
     (lib.mapAttrsToList (
-        name: path: "export ${name}=\"$(cat ${lib.escapeShellArg (toString path)})\""
+        name: path: "export ${name}=\"$(${pkgs.coreutils}/bin/cat ${lib.escapeShellArg (toString path)})\""
       )
       vars);
 in

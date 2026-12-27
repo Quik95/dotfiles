@@ -58,6 +58,10 @@ in {
           "ublock-privacy"
           "ublock-unbreak"
           "ublock-quick-fixes"
+          "easylist"
+          "easyprivacy"
+          "urlhaus-1"
+          "plowe-0"
           "POL-0"
           "POL-3"
         ];

@@ -4,7 +4,7 @@
     ./appearance.nix
     ./behavior.nix
     ./extensions
-    ./monitors
+    ./monitors.nix
     ./nautilus.nix
   ];
 

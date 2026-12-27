@@ -56,8 +56,7 @@
     "org/gnome/mutter" = {
       # The laptop panel needs a fractional scale; mutter only offers fractional
       # scales once the monitor framebuffer is scaled instead of the output.
-      # The per-monitor scale itself is runtime state in ~/.config/monitors.xml,
-      # the same way Plasma keeps it in kwinoutputconfig.json.
+      # The per-monitor scale itself lives in ~/.config/monitors.xml, see ./monitors.nix.
       experimental-features = ["scale-monitor-framebuffer"];
       dynamic-workspaces = true;
       workspaces-only-on-primary = false;

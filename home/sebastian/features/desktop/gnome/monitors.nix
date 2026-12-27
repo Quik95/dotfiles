@@ -1,14 +1,19 @@
-{pkgs, ...}: let
-  monitorsXml = ./monitors.xml;
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
+  inherit (config.nixfiles.hardware.display) monitorsXml;
 
   # Reassert the layout whenever mutter writes its own. Comparing first keeps
   # the unit idempotent: the install below re-triggers the path unit, the next
   # run finds the file already matching and exits, so this settles instead of
   # looping.
   restore = pkgs.writeShellScript "gnome-monitors-restore" ''
-    target="$HOME/.config/monitors.xml"
+    target=${lib.escapeShellArg "${config.xdg.configHome}/monitors.xml"}
     ${pkgs.diffutils}/bin/cmp -s ${monitorsXml} "$target" && exit 0
-    ${pkgs.coreutils}/bin/install -m 0644 ${monitorsXml} "$target"
+    ${pkgs.coreutils}/bin/install -D -m 0644 ${monitorsXml} "$target"
   '';
 in {
   # Monitor layout, modes and per-output scale. GNOME has no dconf keys for
@@ -28,13 +33,12 @@ in {
   # reads monitors.xml at session start -- display changes made in Settings
   # still apply for the current session, they just never outlive it.
   #
-  # eDP-1 runs at 1.25 (2048x1280 logical) rather than the 1.2 Plasma used;
-  # mutter only offers 1.0, 1.25, 1.333, 1.667 and 2.0 for 2560x1600, and
-  # fractional scales at all require the scale-monitor-framebuffer
-  # experimental feature set in ../behavior.nix.
-  systemd.user.services.gnome-monitors-restore = {
+  # Fractional scales in the file require the scale-monitor-framebuffer
+  # experimental feature set in ./behavior.nix.
+  systemd.user.services.gnome-monitors-restore = lib.mkIf (monitorsXml != null) {
     Unit = {
       Description = "Restore the pinned GNOME monitor layout";
+      Before = ["graphical-session-pre.target"];
       # The path unit can fire in bursts when mutter rewrites the file
       # several times during a hotplug; never rate-limit ourselves out.
       StartLimitIntervalSec = 0;
@@ -48,9 +52,9 @@ in {
     Install.WantedBy = ["default.target"];
   };
 
-  systemd.user.paths.gnome-monitors-restore = {
+  systemd.user.paths.gnome-monitors-restore = lib.mkIf (monitorsXml != null) {
     Unit.Description = "Watch for mutter rewriting the monitor layout";
-    Path.PathChanged = "%h/.config/monitors.xml";
+    Path.PathChanged = "${config.xdg.configHome}/monitors.xml";
     Install.WantedBy = ["default.target"];
   };
 }

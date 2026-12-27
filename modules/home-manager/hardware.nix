@@ -28,6 +28,12 @@
         default = 1;
         description = "Largest number of displays used at once, including the built-in one.";
       };
+
+      monitorsXml = lib.mkOption {
+        type = lib.types.nullOr lib.types.path;
+        default = null;
+        description = "Mutter monitors.xml with the layout, modes and scales GNOME restores; null leaves the layout to mutter.";
+      };
     };
   };
 }

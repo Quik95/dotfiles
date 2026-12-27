@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: {
   imports = [
@@ -23,6 +24,10 @@
       height = 1600;
       maxCount = 2;
       scale = 1.35;
+      monitorsXml = import ./sebastian-laptop-legion/monitors.nix {
+        inherit pkgs;
+        inherit (config.nixfiles.hardware) display;
+      };
     };
   };
 

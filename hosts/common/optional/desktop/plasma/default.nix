@@ -30,10 +30,6 @@
   # Installs kdeconnect-kde and opens TCP/UDP 1714-1764 for the protocol.
   programs.kdeconnect.enable = true;
 
-  security.pam.services.sddm.kwallet.enable = true;
-  security.pam.services.kde.kwallet.enable = true;
-  security.pam.services.login.kwallet.enable = true;
-
   programs.ssh.startAgent = true;
   programs.ssh.enableAskPassword = true;
   programs.ssh.askPassword = lib.mkForce "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";

@@ -63,7 +63,6 @@ in {
       window-decoration = true;
       window-inherit-working-directory = true;
       window-padding-balance = true;
-      window-save-state = "always";
       window-subtitle = "working-directory";
       window-theme = "ghostty";
     };

@@ -33,7 +33,7 @@ in {
       ];
     uninstallUnmanaged = true;
 
-    overrides =
+    overrides.settings =
       {
         "org.libreoffice.LibreOffice".Context = {
           filesystems = [

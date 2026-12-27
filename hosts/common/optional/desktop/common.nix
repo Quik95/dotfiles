@@ -10,9 +10,6 @@
 
   xdg.portal.enable = true;
 
-  services.xserver.autoRepeatDelay = 200;
-  services.xserver.autoRepeatInterval = 15;
-
   services.avahi = {
     enable = true;
     nssmdns4 = true;

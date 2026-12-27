@@ -2,14 +2,8 @@
   pkgs,
   lib,
   config,
-  wrapWithSecrets,
   ...
 }: let
-  context7 = wrapWithSecrets {
-    pkg = pkgs.context7-mcp;
-    binary = "context7-mcp";
-    vars.CONTEXT7_API_KEY = config.sops.secrets."CONTEXT7_API_KEY".path;
-  };
   antigravityWrapped = pkgs.symlinkJoin {
     name = "antigravity-cli-wrapped";
     paths = [pkgs.antigravity-cli];
@@ -37,9 +31,6 @@ in {
     package = antigravityWrapped;
     mutableSettings = true;
     enableMcpIntegration = true;
-    mcpServers.context7 = lib.mkForce {
-      command = lib.getExe' context7 "context7-mcp";
-    };
     context.AGENTS = config.nixfiles.ai.instructions;
     settings = {
       toolPermission = "always-proceed";

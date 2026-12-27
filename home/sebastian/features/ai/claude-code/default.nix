@@ -1,19 +1,9 @@
 {
-  pkgs,
   lib,
   config,
-  wrapWithSecrets,
   ...
 }: let
   claudeConfigDir = "${config.xdg.configHome}/claude-code";
-
-  claudeWrapped = wrapWithSecrets {
-    pkg = pkgs.claude-code;
-    binary = "claude";
-    vars = {
-      CONTEXT7_API_KEY = config.sops.secrets."CONTEXT7_API_KEY".path;
-    };
-  };
 in {
   imports = [
     ./statusline.nix
@@ -21,7 +11,6 @@ in {
 
   programs.claude-code = {
     enable = true;
-    package = claudeWrapped;
     configDir = claudeConfigDir;
     mutableSettings = true;
     enableMcpIntegration = true;

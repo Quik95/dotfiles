@@ -1,22 +1,8 @@
-{
-  pkgs,
-  config,
-  wrapWithSecrets,
-  ...
-}: let
-  codexWrapped = wrapWithSecrets {
-    pkg = pkgs.codex;
-    binary = "codex";
-    vars = {
-      CONTEXT7_API_KEY = config.sops.secrets."CONTEXT7_API_KEY".path;
-    };
-  };
-in {
+{config, ...}: {
   home.sessionVariables.CODEX_HOME = "${config.xdg.configHome}/codex";
 
   programs.codex = {
     enable = true;
-    package = codexWrapped;
     mutableSettings = true;
     enableMcpIntegration = true;
     settings = {
@@ -24,11 +10,6 @@ in {
       model_reasoning_effort = "medium";
       approval_policy = "never";
       sandbox_mode = "danger-full-access";
-      # Codex does not expand `${VAR}` in headers, so replace the shared entry.
-      mcp_servers.context7 = {
-        inherit (config.programs.mcp.servers.context7) url;
-        bearer_token_env_var = "CONTEXT7_API_KEY";
-      };
       projects = {
         "${config.home.homeDirectory}/Documents/dotfiles".trust_level = "trusted";
       };

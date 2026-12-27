@@ -16,6 +16,7 @@ in
   pkgs.symlinkJoin (
     {
       name = "${pkg.pname or pkg.name}-wrapped";
+      meta.mainProgram = binary;
       paths = [pkg];
       nativeBuildInputs = [pkgs.makeWrapper];
       postBuild = ''

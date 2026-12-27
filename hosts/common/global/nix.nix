@@ -2,11 +2,8 @@
   nix.settings = {
     experimental-features = ["nix-command" "flakes"];
     use-xdg-base-directories = true;
+    trusted-users = [env.username];
   };
-
-  nix.extraOptions = ''
-    trusted-users = root ${env.username}
-  '';
 
   programs.nh = {
     enable = true;

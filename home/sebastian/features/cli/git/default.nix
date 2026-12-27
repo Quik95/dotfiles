@@ -34,7 +34,7 @@
       branch.sort = "-committerdate";
       column.ui = "auto";
       core = {
-        editor = "${pkgs.neovim}/bin/nvim";
+        inherit (env) editor;
         autocrlf = "input";
       };
       help.autocorrect = true;

@@ -76,7 +76,7 @@ Each host picks its desktop with two matching imports:
 | GNOME | `../common/optional/desktop/gnome` | `./features/desktop/gnome` |
 
 The Home Manager feature sets the `desktop` option, which shared features read
-(`features/desktop/common/default-apps.nix`, `features/flatpak.nix`,
+(such as `features/desktop/common/default-apps.nix`, `features/flatpak.nix`,
 `features/cli/gpg`, `features/multimedia/mpv/scripts.nix`). A host without a desktop
 imports neither and leaves `desktop = null`.
 

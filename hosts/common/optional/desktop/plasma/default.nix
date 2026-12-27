@@ -1,8 +1,4 @@
-{
-  lib,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   imports = [
     ../common.nix
   ];
@@ -10,7 +6,6 @@
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = true;
   services.desktopManager.plasma6.enable = true;
-  services.packagekit.enable = false;
   environment.plasma6.excludePackages = [pkgs.kdePackages.discover];
 
   # ksystemstats counts a client's repeated subscribe of one sensor twice but its single
@@ -32,7 +27,6 @@
 
   programs.ssh.startAgent = true;
   programs.ssh.enableAskPassword = true;
-  programs.ssh.askPassword = lib.mkForce "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
 
   environment.systemPackages = [
     pkgs.kdePackages.ksshaskpass

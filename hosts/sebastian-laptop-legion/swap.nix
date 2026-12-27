@@ -1,4 +1,4 @@
-{lib, ...}: {
+{config, ...}: {
   boot.kernelParams = [
     "zswap.enabled=1"
     "zswap.compressor=zstd"
@@ -6,12 +6,11 @@
   ];
 
   fileSystems."/swap" = {
-    device = "/dev/disk/by-uuid/332b254c-7d52-4899-bfda-4207bac52c49";
-    fsType = "btrfs";
+    inherit (config.fileSystems."/") device fsType;
     options = ["subvol=@swap"];
   };
 
-  swapDevices = lib.mkForce [
+  swapDevices = [
     {
       device = "/swap/swapfile";
     }

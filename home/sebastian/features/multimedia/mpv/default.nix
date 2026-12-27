@@ -104,10 +104,7 @@
 
     profiles = {
       music = {
-        replaygain = "track";
-        replaygain-preamp = 0;
         replaygain-clip = false;
-        replaygain-fallback = 0;
         gapless-audio = "weak";
         # The global HDMI receiver workaround alters sync and underrun handling.
         audio-stream-silence = false;

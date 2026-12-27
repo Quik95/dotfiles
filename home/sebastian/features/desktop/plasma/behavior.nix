@@ -1,4 +1,15 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  # Same on AC and battery.
+  powerPolicy = {
+    autoSuspend = {
+      action = "sleep";
+      idleTimeout = 1800;
+    };
+    turnOffDisplay.idleTimeout = 180;
+    whenLaptopLidClosed = "sleep";
+    inhibitLidActionWhenExternalMonitorConnected = true;
+  };
+in {
   programs.plasma = {
     shortcuts = {
       kwin = {
@@ -24,6 +35,7 @@
       ];
       repeatDelay = 200;
       repeatRate = 66.67;
+      numlockOnStartup = "on";
     };
 
     configFile.kwinrc = {
@@ -43,31 +55,9 @@
       Wayland.InputMethod = "${pkgs.kdePackages.plasma-keyboard}/share/applications/org.kde.plasma.keyboard.desktop";
     };
 
-    configFile.kcminputrc.Keyboard.NumLock = 0;
-
     powerdevil = {
-      AC = {
-        autoSuspend = {
-          action = "sleep";
-          idleTimeout = 1800;
-        };
-        turnOffDisplay = {
-          idleTimeout = 180;
-        };
-        whenLaptopLidClosed = "sleep";
-        inhibitLidActionWhenExternalMonitorConnected = true;
-      };
-      battery = {
-        autoSuspend = {
-          action = "sleep";
-          idleTimeout = 1800;
-        };
-        turnOffDisplay = {
-          idleTimeout = 180;
-        };
-        whenLaptopLidClosed = "sleep";
-        inhibitLidActionWhenExternalMonitorConnected = true;
-      };
+      AC = powerPolicy;
+      battery = powerPolicy;
       lowBattery = {
         powerProfile = "powerSaving";
       };

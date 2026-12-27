@@ -3,7 +3,7 @@
   pkgs,
   ...
 }: let
-  purpleRainAccent = "128,91,181";
+  accent = with config.lib.stylix.colors; "${base0E-rgb-r},${base0E-rgb-g},${base0E-rgb-b}";
 
   oxygen = pkgs.kdePackages.oxygen.overrideAttrs (old: {
     patches = (old.patches or []) ++ [./patches/oxygen-splash-bottom-rect.patch];
@@ -40,8 +40,6 @@
     };
   };
 in {
-  stylix.targets.kde.enable = false;
-
   home.packages = [
     oxygen
     pkgs.kdePackages.oxygen-icons
@@ -95,15 +93,10 @@ in {
       };
     };
 
-    configFile.kdeglobals = {
-      KDE = {
-        SingleClick = false;
-      };
-      General = {
-        AccentColor = purpleRainAccent;
-        LastUsedCustomAccentColor = purpleRainAccent;
-        accentColorFromWallpaper = false;
-      };
+    configFile.kdeglobals.General = {
+      AccentColor = accent;
+      LastUsedCustomAccentColor = accent;
+      accentColorFromWallpaper = false;
     };
   };
 }

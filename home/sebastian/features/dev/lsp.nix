@@ -38,6 +38,20 @@ in {
         ".ksh" = "shellscript";
       };
     };
+    clangd = {
+      package = pkgs.clang-tools;
+      command = ["${pkgs.clang-tools}/bin/clangd"];
+      extensionToLanguage = {
+        ".c" = "c";
+        ".h" = "c";
+        ".cc" = "cpp";
+        ".cpp" = "cpp";
+        ".cxx" = "cpp";
+        ".hh" = "cpp";
+        ".hpp" = "cpp";
+        ".hxx" = "cpp";
+      };
+    };
     roslyn = {
       package = pkgs.roslyn-ls;
       command = [

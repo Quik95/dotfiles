@@ -7,6 +7,11 @@ end
 # Space: insert "\ " when the current token plus a space is a prefix of an
 # existing path and the token alone is not a path; otherwise behave normally.
 function __path_aware_space
+    if commandline --search-field >/dev/null
+        commandline --search-field -i -- ' '
+        return
+    end
+
     set -l tok (commandline -ct | string collect)
     if string length -q -- $tok
         and test (__fish_tokenizer_state -- $tok) = normal
@@ -25,7 +30,10 @@ end
 
 # Paste (Ctrl+V and terminal bracketed paste): escape single-line pastes that
 # name an existing path, unless the cursor is inside quotes.
-functions -c __fish_paste __path_escape_orig_paste
+# Copy the original only once: after a second `source` the copy would be this
+# wrapper, which would then call itself forever.
+functions -q __path_escape_orig_paste
+or functions -c __fish_paste __path_escape_orig_paste
 function __fish_paste
     set -l data (string trim -- $argv[1])
     if test (count $data) -eq 1

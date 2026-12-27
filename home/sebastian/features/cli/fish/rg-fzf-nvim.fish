@@ -8,9 +8,10 @@ end
 set -l query (string join " " -- $argv)
 
 set -l selected (
-    rg --line-number --column --no-heading --smart-case --color=always -- "$query" |
+    rg --field-match-separator '\x1f' --line-number --column --no-heading --smart-case --color=always -- "$query" |
     fzf --ansi \
-        --delimiter ":" \
+        --delimiter '\x1f' \
+        --with-nth '{1}:{2}:{3}:{4..}' \
         --preview 'bat --style=numbers --color=always --highlight-line {2} {1}' \
         --preview-window 'right,60%,border-left,+{2}+3/3'
 )
@@ -20,7 +21,7 @@ if test -z "$selected"
 end
 
 set -l clean (string replace -r '\x1b\[[0-9;]*m' '' -- "$selected")
-set -l parts (string split -m 3 ":" -- "$clean")
+set -l parts (string split -m 3 \x1f -- "$clean")
 set -l file "$parts[1]"
 set -l line "$parts[2]"
 

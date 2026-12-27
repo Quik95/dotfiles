@@ -19,6 +19,12 @@
     RUSTUP_HOME = "${config.xdg.dataHome}/rustup";
   };
 
+  # Bash and Python do not create the directory of their history file.
+  systemd.user.tmpfiles.rules = [
+    "d ${config.xdg.stateHome}/bash 0700 - - -"
+    "d ${config.xdg.stateHome}/python 0700 - - -"
+  ];
+
   home.sessionVariablesExtra = ''
     export NPM_CONFIG_TMP="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/npm"
   '';

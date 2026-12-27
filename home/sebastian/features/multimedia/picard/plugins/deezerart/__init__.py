@@ -280,7 +280,7 @@ class DeezerCoverArtProvider(CoverArtProvider):
         try:
             media = self.release.get("media", [])
             tracks = media[0].get("tracks", [])
-            return self._first_value(tracks[1].get("title", ""))
+            return self._first_value(tracks[min(1, len(tracks) - 1)].get("title", ""))
         except (AttributeError, IndexError, TypeError):
             return ""
 
@@ -329,17 +329,17 @@ def cover_url_for_size(api, album):
 def migrate_legacy_settings(api):
     settings = api.global_config.setting
     plugin_config = api.plugin_config
-    legacy_size = settings.raw_value("deezerart_size", qtype=str)
-    if legacy_size is not None:
+    if "deezerart_size" in settings:
+        legacy_size = settings.raw_value("deezerart_size", qtype=str)
         if "cover_size" not in plugin_config and legacy_size in COVER_SIZE_FIELDS:
             plugin_config["cover_size"] = legacy_size
-        api.global_config.remove("deezerart_size")
+        settings.remove("deezerart_size")
 
-    legacy_similarity = settings.raw_value("deezerart_min_similarity", qtype=float)
-    if legacy_similarity is not None:
+    if "deezerart_min_similarity" in settings:
+        legacy_similarity = settings.raw_value("deezerart_min_similarity", qtype=float)
         if "min_similarity" not in plugin_config and 0.0 <= legacy_similarity <= 1.0:
             plugin_config["min_similarity"] = legacy_similarity
-        api.global_config.remove("deezerart_min_similarity")
+        settings.remove("deezerart_min_similarity")
 
 
 def enable(api: PluginApi) -> None:

@@ -1,7 +1,6 @@
 {
   pkgs,
   lib,
-  inputs,
   ...
 }: let
   customPkgs = import ./packages.nix {inherit pkgs lib;};
@@ -24,20 +23,6 @@
     {
       pkg = activate-window-by-title;
       enabled = false;
-    }
-    {
-      pkg = inputs.gnome-ai-usage.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      enabled = true;
-      dconfPath = "ai-usage";
-      settings = {
-        # Same as the Plasma widget had: both providers fetched and pinned,
-        # polled every minute.
-        enabled-providers = ["claude" "openai"];
-        panel-providers = ["claude" "openai"];
-        poll-interval = lib.hm.gvariant.mkUint32 60;
-        show-overview = false;
-        show-spend = false;
-      };
     }
     {
       pkg = appindicator;

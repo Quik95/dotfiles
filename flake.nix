@@ -77,12 +77,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    gnome-ai-usage = {
-      url = "github:Quik95/gnome-ai-usage";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.tidesi.follows = "tidesi";
-    };
-
     typst-skills = {
       url = "github:apcamargo/typst-skills";
       flake = false;

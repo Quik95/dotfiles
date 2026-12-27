@@ -35,7 +35,7 @@
   fileSystems."/".options = ["compress=zstd"];
   fileSystems."/home".options = ["compress=zstd"];
 
-  programs.nh.flake = "${env.homeDirectory}/Documents/dotfiles";
+  programs.nh.flake = env.dotfilesDirectory;
 
   networking.hostName = "sebastian-laptop-legion";
   networking.networkmanager.ensureProfiles.profiles = {

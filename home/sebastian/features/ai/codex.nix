@@ -1,4 +1,8 @@
-{config, ...}: {
+{
+  config,
+  env,
+  ...
+}: {
   home.sessionVariables.CODEX_HOME = "${config.xdg.configHome}/codex";
 
   programs.codex = {
@@ -11,7 +15,7 @@
       approval_policy = "never";
       sandbox_mode = "danger-full-access";
       projects = {
-        "${config.home.homeDirectory}/Documents/dotfiles".trust_level = "trusted";
+        ${env.dotfilesDirectory}.trust_level = "trusted";
       };
       tui = {
         status_line_use_colors = true;

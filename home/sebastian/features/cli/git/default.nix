@@ -1,6 +1,7 @@
 {
   pkgs,
   config,
+  env,
   ...
 }: {
   imports = [
@@ -18,7 +19,7 @@
 
     settings = {
       user = {
-        name = "Sebastian Bartoszewicz";
+        name = env.fullName;
         email = "quikstyletv@gmail.com";
       };
 
@@ -92,7 +93,6 @@
         condition = "gitdir:${config.home.homeDirectory}/Projects/Studia/Magisterka/";
         contents = {
           user = {
-            name = "Sebastian Bartoszewicz";
             email = "sebastian.bartoszewicz@student.put.poznan.pl";
           };
         };

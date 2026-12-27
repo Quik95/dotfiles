@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   env,
   ...
 }: let
@@ -8,8 +7,8 @@
 in {
   users.users.${env.username} = {
     isNormalUser = true;
-    description = "Sebastian Bartoszewicz";
+    description = env.fullName;
     extraGroups = ifTheyExist ["networkmanager" "wheel" "i2c"];
-    openssh.authorizedKeys.keys = lib.splitString "\n" (lib.removeSuffix "\n" (builtins.readFile ./ssh.pub));
+    openssh.authorizedKeys.keyFiles = [./ssh.pub];
   };
 }

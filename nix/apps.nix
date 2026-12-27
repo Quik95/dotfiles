@@ -2,7 +2,13 @@
   pkgs,
   lib,
   env,
-}: {
+}: let
+  # Sets `port` to the host port forwarded to the guest's SSH, or to nothing.
+  setSshPort = ''
+    port=$(nix eval --json ".#nixosConfigurations.$host.config.virtualisation.vmVariant.virtualisation.forwardPorts" \
+      | jq -r 'map(select(.guest.port == 22)) | first | .host.port // empty')
+  '';
+in {
   # `nix flake update` has no hooks, so nvfetcher sources are bumped alongside it here.
   # Sources marked `pinned = true` in nvfetcher.toml are only reported when a new
   # version exists; `nix run .#update -- <name>...` bumps them after review.
@@ -76,8 +82,7 @@
 
         cd "$(git rev-parse --show-toplevel)"
         vm=$(nix build --no-link --print-out-paths ".#nixosConfigurations.$host.config.system.build.vm")
-        port=$(nix eval --json ".#nixosConfigurations.$host.config.virtualisation.vmVariant.virtualisation.forwardPorts" \
-          | jq -r 'map(select(.guest.port == 22)) | first | .host.port // empty')
+        ${setSshPort}
 
         systemd-run --user --quiet --collect --unit="$unit" "$vm/bin/run-$host-vm"
         echo "Started $unit"
@@ -107,8 +112,7 @@
         fi
 
         cd "$(git rev-parse --show-toplevel)"
-        port=$(nix eval --json ".#nixosConfigurations.$host.config.virtualisation.vmVariant.virtualisation.forwardPorts" \
-          | jq -r 'map(select(.guest.port == 22)) | first | .host.port // empty')
+        ${setSshPort}
 
         if [ -n "$port" ]; then
           # Host keys change whenever the VM disk is recreated.

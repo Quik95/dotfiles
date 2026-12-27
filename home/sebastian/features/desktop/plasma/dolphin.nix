@@ -73,6 +73,11 @@
       systemId = 10;
     }
     {
+      href = "file://${config.home.homeDirectory}/Projects";
+      title = "Projects";
+      icon = "folder-development";
+    }
+    {
       href = "file:///tmp";
       title = "Temp Dir";
       icon = "folder-temp";

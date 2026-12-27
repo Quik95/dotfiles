@@ -25,6 +25,10 @@
       name = "Videos";
     }
     {
+      path = "${config.home.homeDirectory}/Projects";
+      name = "Projects";
+    }
+    {
       path = "/tmp";
       name = "Temp Dir";
     }

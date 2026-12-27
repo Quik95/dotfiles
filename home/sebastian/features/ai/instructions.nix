@@ -1,6 +1,7 @@
 {
   hostname,
   config,
+  pkgs,
   ...
 }: let
   desktopName =
@@ -8,7 +9,7 @@
     then config.desktop
     else "headless";
   aiAgentsInstruction = ''
-    Current system: ${hostname} (NixOS unstable, x86_64-linux)
+    Current system: ${hostname} (NixOS unstable, ${pkgs.stdenv.hostPlatform.system})
     Desktop environment: ${desktopName}
 
     ## User Edits

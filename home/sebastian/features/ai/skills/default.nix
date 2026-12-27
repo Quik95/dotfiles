@@ -68,4 +68,8 @@ in {
   programs.claude-code.skills = bundle;
   programs.codex.skills = bundle;
   programs.antigravity-cli.skills = bundle;
+  home.file.".omp/agent/skills" = {
+    source = bundle;
+    recursive = true;
+  };
 }

@@ -47,6 +47,7 @@ in {
         typescript-native.disabled = true;
         vscode-html-language-server.disabled = true;
         omnisharp.disabled = true;
+        terraformls.disabled = true;
       };
   };
 }

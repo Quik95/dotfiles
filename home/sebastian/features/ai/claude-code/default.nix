@@ -53,7 +53,7 @@ in {
         DISABLE_UPDATES = "1";
       };
       pluginConfigs = {
-        "agents-md@builtin" = {
+        "cc-plugin-agents-md@builtin" = {
           options = {
             instructionFiles = "claude-md-and-agents-md";
           };

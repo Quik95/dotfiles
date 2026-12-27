@@ -86,10 +86,7 @@ in {
       memory.backend = "mnemopi";
       python.interpreter = lib.getExe pkgs.python3;
       composer.tokenRate = true;
-      display = {
-        cacheMissMarker = true;
-        showTurnTime = true;
-      };
+      display.cacheMissMarker = true;
       advisor.enabled = false;
       hideThinkingBlock = false;
       startup.quiet = true;

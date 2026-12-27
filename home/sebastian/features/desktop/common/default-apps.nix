@@ -18,7 +18,7 @@
     then ["org.kde.okular.desktop"]
     else ["org.gnome.Papers.desktop"];
   mediaPlayer = ["mpv.desktop"];
-  # Plain .txt files open in a lightweight editor; source files stay in Zed.
+  # Plain text and Markdown open in a lightweight editor; source files stay in Zed.
   plainTextEditor =
     if isPlasma
     then ["org.kde.kate.desktop"]
@@ -37,12 +37,13 @@
   ];
 
   textMimes = [
-    "text/x-c"
-    "text/x-c++"
+    "text/x-csrc"
+    "text/x-chdr"
+    "text/x-c++src"
+    "text/x-c++hdr"
     "text/x-python"
     "application/x-shellscript"
-    "text/markdown"
-    "text/x-rust"
+    "text/rust"
   ];
 
   imageMimes = [
@@ -87,6 +88,7 @@ in {
       // (mkAssociations videoMimes mediaPlayer)
       // {
         "text/plain" = plainTextEditor;
+        "text/markdown" = plainTextEditor;
         "application/pdf" = pdfViewer;
         "inode/directory" = fileManager;
       };

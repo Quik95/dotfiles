@@ -1,165 +1,126 @@
-{config, ...}: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
+  # KDE recognises its built-in places by `systemId`; entries without one are user bookmarks.
+  places = [
+    {
+      href = "file://${config.home.homeDirectory}";
+      title = "Home";
+      icon = "user-home";
+      systemId = 0;
+    }
+    {
+      href = "file://${config.home.homeDirectory}/Desktop";
+      title = "Desktop";
+      icon = "user-desktop";
+      systemId = 1;
+    }
+    {
+      href = "file://${config.home.homeDirectory}/Documents";
+      title = "Documents";
+      icon = "folder-documents";
+      systemId = 2;
+    }
+    {
+      href = "file://${config.home.homeDirectory}/Downloads";
+      title = "Downloads";
+      icon = "folder-downloads";
+      systemId = 3;
+    }
+    {
+      href = "file://${config.home.homeDirectory}/Music";
+      title = "Music";
+      icon = "folder-music";
+      systemId = 6;
+    }
+    {
+      href = "file://${config.home.homeDirectory}/Pictures";
+      title = "Pictures";
+      icon = "folder-pictures";
+      systemId = 7;
+    }
+    {
+      href = "file://${config.home.homeDirectory}/Videos";
+      title = "Videos";
+      icon = "folder-videos";
+      systemId = 8;
+    }
+    {
+      href = "remote:/";
+      title = "Network";
+      icon = "folder-network";
+      systemId = 4;
+    }
+    {
+      href = "trash:/";
+      title = "Trash";
+      icon = "user-trash";
+      systemId = 5;
+    }
+    {
+      href = "recentlyused:/files";
+      title = "Recent Files";
+      icon = "document-open-recent";
+      systemId = 9;
+    }
+    {
+      href = "recentlyused:/locations";
+      title = "Recent Locations";
+      icon = "folder-open-recent";
+      systemId = 10;
+    }
+    {
+      href = "file:///tmp";
+      title = "Temp Dir";
+      icon = "folder-temp";
+    }
+  ];
+
+  freedesktop = "http://freedesktop.org";
+  kde = "http://www.kde.org";
+
+  mkBookmark = place: {
+    "@href" = place.href;
+    inherit (place) title;
+    info.metadata =
+      [
+        {
+          "@owner" = freedesktop;
+          "bookmark:icon"."@name" = place.icon;
+        }
+      ]
+      ++ lib.optional (place ? systemId) {
+        "@owner" = kde;
+        ID = "1776506197/${toString place.systemId}";
+        isSystemItem = true;
+      };
+  };
+in {
   xdg.dataFile."user-places.xbel" = {
     force = true;
-    text = ''
-      <?xml version="1.0" encoding="UTF-8"?>
-      <!DOCTYPE xbel>
-      <xbel xmlns:bookmark="http://www.freedesktop.org/standards/desktop-bookmarks" xmlns:kdepriv="http://www.kde.org/kdepriv" xmlns:mime="http://www.freedesktop.org/standards/shared-mime-info">
-       <info>
-        <metadata owner="http://www.kde.org">
-         <kde_places_version>4</kde_places_version>
-         <GroupState-Places-IsHidden>false</GroupState-Places-IsHidden>
-         <GroupState-Remote-IsHidden>false</GroupState-Remote-IsHidden>
-         <GroupState-Devices-IsHidden>false</GroupState-Devices-IsHidden>
-         <GroupState-RemovableDevices-IsHidden>false</GroupState-RemovableDevices-IsHidden>
-         <GroupState-Tags-IsHidden>false</GroupState-Tags-IsHidden>
-         <withRecentlyUsed>true</withRecentlyUsed>
-         <GroupState-RecentlySaved-IsHidden>false</GroupState-RecentlySaved-IsHidden>
-         <withBaloo>true</withBaloo>
-         <GroupState-SearchFor-IsHidden>false</GroupState-SearchFor-IsHidden>
-        </metadata>
-       </info>
-       <bookmark href="file://${config.home.homeDirectory}">
-        <title>Home</title>
-        <info>
-         <metadata owner="http://freedesktop.org">
-          <bookmark:icon name="user-home"/>
-         </metadata>
-         <metadata owner="http://www.kde.org">
-          <ID>1776506197/0</ID>
-          <isSystemItem>true</isSystemItem>
-         </metadata>
-        </info>
-       </bookmark>
-       <bookmark href="file://${config.home.homeDirectory}/Desktop">
-        <title>Desktop</title>
-        <info>
-         <metadata owner="http://freedesktop.org">
-          <bookmark:icon name="user-desktop"/>
-         </metadata>
-         <metadata owner="http://www.kde.org">
-          <ID>1776506197/1</ID>
-          <isSystemItem>true</isSystemItem>
-         </metadata>
-        </info>
-       </bookmark>
-       <bookmark href="file://${config.home.homeDirectory}/Documents">
-        <title>Documents</title>
-        <info>
-         <metadata owner="http://freedesktop.org">
-          <bookmark:icon name="folder-documents"/>
-         </metadata>
-         <metadata owner="http://www.kde.org">
-          <ID>1776506197/2</ID>
-          <isSystemItem>true</isSystemItem>
-         </metadata>
-        </info>
-       </bookmark>
-       <bookmark href="file://${config.home.homeDirectory}/Downloads">
-        <title>Downloads</title>
-        <info>
-         <metadata owner="http://freedesktop.org">
-          <bookmark:icon name="folder-downloads"/>
-         </metadata>
-         <metadata owner="http://www.kde.org">
-          <ID>1776506197/3</ID>
-          <isSystemItem>true</isSystemItem>
-         </metadata>
-        </info>
-       </bookmark>
-       <bookmark href="file://${config.home.homeDirectory}/Music">
-        <title>Music</title>
-        <info>
-         <metadata owner="http://freedesktop.org">
-          <bookmark:icon name="folder-music"/>
-         </metadata>
-         <metadata owner="http://www.kde.org">
-          <ID>1776506197/6</ID>
-          <isSystemItem>true</isSystemItem>
-         </metadata>
-        </info>
-       </bookmark>
-       <bookmark href="file://${config.home.homeDirectory}/Pictures">
-        <title>Pictures</title>
-        <info>
-         <metadata owner="http://freedesktop.org">
-          <bookmark:icon name="folder-pictures"/>
-         </metadata>
-         <metadata owner="http://www.kde.org">
-          <ID>1776506197/7</ID>
-          <isSystemItem>true</isSystemItem>
-         </metadata>
-        </info>
-       </bookmark>
-       <bookmark href="file://${config.home.homeDirectory}/Videos">
-        <title>Videos</title>
-        <info>
-         <metadata owner="http://freedesktop.org">
-          <bookmark:icon name="folder-videos"/>
-         </metadata>
-         <metadata owner="http://www.kde.org">
-          <ID>1776506197/8</ID>
-          <isSystemItem>true</isSystemItem>
-         </metadata>
-        </info>
-       </bookmark>
-       <bookmark href="remote:/">
-        <title>Network</title>
-        <info>
-         <metadata owner="http://freedesktop.org">
-          <bookmark:icon name="folder-network"/>
-         </metadata>
-         <metadata owner="http://www.kde.org">
-          <ID>1776506197/4</ID>
-          <isSystemItem>true</isSystemItem>
-         </metadata>
-        </info>
-       </bookmark>
-       <bookmark href="trash:/">
-        <title>Trash</title>
-        <info>
-         <metadata owner="http://freedesktop.org">
-          <bookmark:icon name="user-trash"/>
-         </metadata>
-         <metadata owner="http://www.kde.org">
-          <ID>1776506197/5</ID>
-          <isSystemItem>true</isSystemItem>
-         </metadata>
-        </info>
-       </bookmark>
-       <bookmark href="recentlyused:/files">
-        <title>Recent Files</title>
-        <info>
-         <metadata owner="http://freedesktop.org">
-          <bookmark:icon name="document-open-recent"/>
-         </metadata>
-         <metadata owner="http://www.kde.org">
-          <ID>1776506197/9</ID>
-          <isSystemItem>true</isSystemItem>
-         </metadata>
-        </info>
-       </bookmark>
-       <bookmark href="recentlyused:/locations">
-        <title>Recent Locations</title>
-        <info>
-         <metadata owner="http://freedesktop.org">
-          <bookmark:icon name="folder-open-recent"/>
-         </metadata>
-         <metadata owner="http://www.kde.org">
-          <ID>1776506197/10</ID>
-          <isSystemItem>true</isSystemItem>
-         </metadata>
-        </info>
-       </bookmark>
-       <bookmark href="file:///tmp">
-        <title>Temp Dir</title>
-        <info>
-         <metadata owner="http://freedesktop.org">
-          <bookmark:icon name="folder-temp"/>
-         </metadata>
-        </info>
-       </bookmark>
-      </xbel>
-    '';
+    source = (pkgs.formats.xml {}).generate "user-places.xbel" {
+      xbel = {
+        "@xmlns:bookmark" = "http://www.freedesktop.org/standards/desktop-bookmarks";
+        "@xmlns:kdepriv" = "http://www.kde.org/kdepriv";
+        "@xmlns:mime" = "http://www.freedesktop.org/standards/shared-mime-info";
+        info.metadata = {
+          "@owner" = kde;
+          kde_places_version = 4;
+          withRecentlyUsed = true;
+          withBaloo = true;
+          GroupState-Places-IsHidden = false;
+          GroupState-Remote-IsHidden = false;
+          GroupState-Devices-IsHidden = false;
+          GroupState-RemovableDevices-IsHidden = false;
+          GroupState-Tags-IsHidden = false;
+          GroupState-RecentlySaved-IsHidden = false;
+          GroupState-SearchFor-IsHidden = false;
+        };
+        bookmark = map mkBookmark places;
+      };
+    };
   };
 }

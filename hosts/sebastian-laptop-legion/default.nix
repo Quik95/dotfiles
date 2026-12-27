@@ -38,11 +38,7 @@
   programs.nh.flake = env.dotfilesDirectory;
 
   networking.hostName = "sebastian-laptop-legion";
-  networking.networkmanager.ensureProfiles.profiles = {
-    plus-rpB8.connection.interface-name = "wlp4s0";
-    t-mobile-0589.connection.interface-name = "wlp4s0";
-    ein-hungriges-gummibaerchen.connection.interface-name = "wlp4s0";
-  };
+  nixfiles.networking.wireless.interface = "wlp4s0";
 
   hardware.i2c.enable = true;
   nixfiles.power.lenovo-conservation = {

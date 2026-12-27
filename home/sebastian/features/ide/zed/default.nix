@@ -2,8 +2,19 @@
   config,
   pkgs,
   lib,
+  wrapWithSecrets,
   ...
-}: {
+}: let
+  # Zed does not expand variables in the headers of HTTP servers, so run the
+  # stdio server, which takes the key from its environment.
+  context7 = wrapWithSecrets {
+    pkg = pkgs.context7-mcp;
+    binary = "context7-mcp";
+    vars = {
+      CONTEXT7_API_KEY = config.sops.secrets."CONTEXT7_API_KEY".path;
+    };
+  };
+in {
   imports = [
     ./keymaps.nix
   ];
@@ -88,9 +99,6 @@
       completions = {
         lsp_insert_mode = "replace";
       };
-      features = {
-        edit_prediction_provider = "zed";
-      };
       autosave = "on_focus_change";
       format_on_save = "off";
       soft_wrap = "none";
@@ -98,6 +106,11 @@
       relative_line_numbers = "enabled";
       base_keymap = "JetBrains";
       load_direnv = "shell_hook";
+      context_servers.context7 = {
+        command = "${context7}/bin/context7-mcp";
+        args = [];
+        env = {};
+      };
       command_aliases = {
         "W" = "w";
         "Wq" = "wq";
@@ -121,6 +134,7 @@
         };
       };
       edit_predictions = {
+        provider = "zed";
         mode = "eager";
       };
       inlay_hints = {

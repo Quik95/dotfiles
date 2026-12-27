@@ -23,6 +23,14 @@
       };
     }
     {
+      # Normal mode only: a chord on "=" would delay the visual-mode indent operator.
+      context = "VimControl && !menu && vim_mode == normal";
+      bindings = {
+        "= =" = "editor::Format";
+        "- -" = "editor::OrganizeImports";
+      };
+    }
+    {
       context = "VimControl && !menu && vim_mode != operator";
       bindings = {
         "ctrl-u" = ["workspace::SendKeystrokes" "1 5 k z z"];
@@ -40,9 +48,6 @@
 
         "[ [" = "vim::PreviousMethodStart";
         "] ]" = "vim::NextMethodStart";
-
-        "= =" = "editor::Format";
-        "- -" = "editor::OrganizeImports";
 
         "space h" = "git::FileHistory";
 

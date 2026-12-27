@@ -28,7 +28,7 @@
 
     "`" = "ignore";
     "~" = "ignore";
-    "#" = "ignore";
+    SHARP = "ignore";
     "$" = "ignore";
     "%" = "ignore";
     "^" = "ignore";
@@ -54,7 +54,7 @@
     m = "add sub-delay +0.10";
     M = "add sub-delay -0.10";
 
-    ESC = "cycle fullscreen";
+    ESC = "set fullscreen no";
     SPACE = "cycle pause";
     ENTER = "show-progress";
 

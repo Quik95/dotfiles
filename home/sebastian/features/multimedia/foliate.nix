@@ -1,4 +1,4 @@
-{
+{lib, ...}: {
   programs.foliate = {
     enable = true;
     settings = {
@@ -12,7 +12,7 @@
         autohide-cursor = true;
       };
       "viewer/font" = {
-        default-size = 18;
+        default-size = lib.hm.gvariant.mkUint32 18;
       };
     };
   };

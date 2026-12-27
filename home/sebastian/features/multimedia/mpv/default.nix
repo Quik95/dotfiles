@@ -57,7 +57,7 @@
       replaygain-fallback = 0;
 
       profile = "high-quality";
-      # nvdec avoids a Vulkan hwdec decoder bug on NVIDIA (RTX 5050) that
+      # nvdec avoids a Vulkan hwdec decoder bug on NVIDIA that
       # corrupts frames (blocky macroblock artifacts); other hosts keep auto.
       hwdec = lib.mkDefault (
         if config.nixfiles.hardware.nvidia.enable
@@ -130,7 +130,7 @@
         profile = "protocol.http";
       };
 
-      "protocol.ytdlp" = {
+      "protocol.ytdl" = {
         profile = "protocol.http";
       };
     };

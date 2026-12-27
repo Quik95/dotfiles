@@ -25,7 +25,7 @@ in {
       ];
 
     scriptOpts = {
-      autosubsync-mpv = {
+      autosubsync = {
         ffmpeg_path = "${pkgs.ffmpeg}/bin/ffmpeg";
         ffsubsync_path = "${pkgs.ffsubsync}/bin/ffsubsync";
         audio_subsync_tool = "ffsubsync";

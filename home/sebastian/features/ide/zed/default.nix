@@ -64,6 +64,10 @@ in {
       languages = {
         Nix = {
           language_servers = ["nixd"];
+          formatter.external = {
+            command = lib.getExe pkgs.alejandra;
+            arguments = ["--quiet" "-"];
+          };
         };
         CSharp = {
           language_servers = ["roslyn"];

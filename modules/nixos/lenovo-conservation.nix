@@ -88,7 +88,8 @@ in {
           }
 
           for dev in /org/freedesktop/UPower/devices/battery_BAT0 /org/freedesktop/UPower/devices/battery_BAT1; do
-            if ${pkgs.systemd}/bin/busctl --system --quiet get-property org.freedesktop.UPower "$dev" org.freedesktop.UPower.Device ChargeThresholdSupported >/dev/null 2>&1; then
+            supported=$(${pkgs.systemd}/bin/busctl --system get-property org.freedesktop.UPower "$dev" org.freedesktop.UPower.Device ChargeThresholdSupported 2>/dev/null || true)
+            if [ "$supported" = "b true" ]; then
               ${pkgs.systemd}/bin/busctl --system call org.freedesktop.UPower "$dev" org.freedesktop.UPower.Device EnableChargeThreshold b "$enabled"
             fi
           done

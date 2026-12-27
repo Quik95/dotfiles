@@ -13,8 +13,7 @@
   systemd.services.btrfs-quota = {
     description = "Disable btrfs quota groups";
     wantedBy = ["multi-user.target"];
-    after = ["home.mount"];
-    requires = ["home.mount"];
+    unitConfig.RequiresMountsFor = "/home";
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;

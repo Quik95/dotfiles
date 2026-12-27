@@ -9,8 +9,6 @@
   ];
 
   sops = {
-    defaultSopsFile = ../../secrets/wifi-plus-rpB8.env;
-
     secrets = {
       wifi-plus-rpB8 = {
         format = "dotenv";

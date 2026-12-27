@@ -35,8 +35,9 @@
     marker="$STATE_DIRECTORY/disabled-by-ethernet"
 
     sync_wifi_state() {
-      local desired=$(desired_wifi_state)
-      local current=$(get_wifi_state)
+      local desired current
+      desired=$(desired_wifi_state)
+      current=$(get_wifi_state)
 
       if [ "$desired" = "disabled" ] && [ "$current" = "enabled" ]; then
         echo "Ethernet connected → disabling WiFi"
@@ -59,7 +60,7 @@
 in {
   systemd.services.wifi-manager-sync = {
     description = "Synchronize WiFi state based on ethernet connectivity";
-    after = ["network.target" "NetworkManager.service" "sys-subsystem-net-devices.device"];
+    after = ["network.target" "NetworkManager.service"];
     wants = ["network.target"];
     requires = ["NetworkManager.service"];
     bindsTo = ["NetworkManager.service"];
@@ -85,8 +86,8 @@ in {
 
   systemd.services.wifi-manager-resume = {
     description = "Sync WiFi state after system resume";
-    after = ["suspend.target" "hibernate.target" "hybrid-sleep.target"];
-    wantedBy = ["suspend.target" "hibernate.target" "hybrid-sleep.target"];
+    after = ["suspend.target" "hibernate.target" "hybrid-sleep.target" "suspend-then-hibernate.target"];
+    wantedBy = ["suspend.target" "hibernate.target" "hybrid-sleep.target" "suspend-then-hibernate.target"];
 
     serviceConfig = {
       Type = "oneshot";

@@ -1,6 +1,7 @@
 {
   pkgs,
   config,
+  lib,
   ...
 }: {
   imports = [
@@ -93,7 +94,10 @@
           "layout.css.prefers-color-scheme.content-override" = 0;
         }
         // {
-          "browser.uiCustomization.state" = import ./ui-layout.nix;
+          "browser.uiCustomization.state" = import ./ui-layout.nix {
+            inherit lib;
+            extensions = config.programs.firefox.profiles.default.extensions.packages;
+          };
         };
     };
   };

@@ -77,6 +77,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Fork with the trapezoid block forecast mode.
+    ccstatusline = {
+      url = "github:Quik95/ccstatusline?ref=feat/block-forecast-mode";
+      flake = false;
+    };
+
     typst-skills = {
       url = "github:apcamargo/typst-skills";
       flake = false;

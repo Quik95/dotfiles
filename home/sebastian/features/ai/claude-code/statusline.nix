@@ -5,7 +5,7 @@
   inputs,
   ...
 }: let
-  llmAgentsPkgs = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+  ccstatusline = pkgs.callPackage ./ccstatusline.nix {src = inputs.ccstatusline;};
 
   ccstatuslineSettings = {
     version = 4;
@@ -13,6 +13,7 @@
     inheritSeparatorColors = false;
     globalBold = false;
     gitCacheTtlSeconds = 5;
+    blockForecastMode = "trapezoid";
     minimalistMode = false;
     lines = [
       [
@@ -177,7 +178,7 @@ in {
 
   programs.claude-code.settings.statusLine = {
     type = "command";
-    command = "${llmAgentsPkgs.ccstatusline}/bin/ccstatusline";
+    command = "${lib.getExe ccstatusline}";
     refreshInterval = 10;
   };
 }

@@ -210,6 +210,23 @@
         "type": "github"
       }
     },
+    "ccstatusline": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798327017,
+        "narHash": "sha256-by9ezxUlV4WzeEIAQ77FaRyE6/KI2J22tMoqSgx7n0k=",
+        "owner": "Quik95",
+        "repo": "ccstatusline",
+        "rev": "24a345e943696722705bd7ead6fe785e32b571b7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Quik95",
+        "ref": "feat/block-forecast-mode",
+        "repo": "ccstatusline",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1793836618,
@@ -784,6 +801,7 @@
         "agent-skills": "agent-skills",
         "bigboss-skills": "bigboss-skills",
         "bootvine": "bootvine",
+        "ccstatusline": "ccstatusline",
         "git-hooks": "git-hooks",
         "home-manager": "home-manager",
         "humanizer-pl-skill": "humanizer-pl-skill",

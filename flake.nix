@@ -19,7 +19,7 @@
     lazyvim = {
       url = "github:pfassina/lazyvim-nix";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.inputs.systems.follows = "llm-agents/systems";
+      inputs.flake-utils.inputs.systems.follows = "stylix/systems";
     };
 
     sops-nix = {
@@ -32,7 +32,7 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         nur.follows = "nur";
-        flake-parts.follows = "llm-agents/flake-parts";
+        flake-parts.follows = "nur/flake-parts";
       };
     };
 
@@ -49,11 +49,6 @@
       flake = false;
     };
 
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     omp = {
       url = "github:can1357/oh-my-pi";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -61,10 +56,7 @@
 
     nur = {
       url = "github:nix-community/NUR";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "llm-agents/flake-parts";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     neko-rs = {

@@ -7,15 +7,10 @@
     hydra-check
   ];
 
-  # devenv, and llm-agents/numtide builds (codex etc.)
   nix.settings = {
-    extra-substituters = [
-      "https://devenv.cachix.org"
-      "https://cache.numtide.com"
-    ];
+    extra-substituters = ["https://devenv.cachix.org"];
     extra-trusted-public-keys = [
       "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
-      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
     ];
   };
 }

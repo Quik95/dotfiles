@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }: {
   imports = [
@@ -15,21 +14,10 @@
     ./features/maestral.nix
     ./features/mangohud.nix
     ./features/multimedia
+    ./sebastian-laptop-legion/monitors.nix
   ];
 
-  nixfiles.hardware = {
-    nvidia.enable = true;
-    display = {
-      width = 2560;
-      height = 1600;
-      maxCount = 2;
-      scale = 1.35;
-      monitorsXml = import ./sebastian-laptop-legion/monitors.nix {
-        inherit pkgs;
-        inherit (config.nixfiles.hardware) display;
-      };
-    };
-  };
+  nixfiles.hardware.nvidia.enable = true;
 
   programs.btop.settings.disks_filter = "/home /swap";
 

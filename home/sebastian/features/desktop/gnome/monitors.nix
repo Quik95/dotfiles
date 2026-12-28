@@ -4,7 +4,45 @@
   pkgs,
   ...
 }: let
-  inherit (config.nixfiles.hardware.display) monitorsXml;
+  inherit (config.nixfiles.hardware.display) placedLayouts;
+
+  # One configuration per combination of identities, since mutter matches the
+  # connector and EDID fields exactly.
+  configurations =
+    lib.concatMap (layout:
+      map (logicalmonitor: {
+        layoutmode = "logical";
+        inherit logicalmonitor;
+      }) (lib.foldr (alternatives: rest:
+          lib.concatMap (first: map (others: [first] ++ others) rest) alternatives) [[]]
+        (lib.imap0 (index: monitor:
+            map (identity:
+              {
+                inherit (monitor) x y scale;
+                monitor = {
+                  monitorspec =
+                    identity
+                    // {
+                      # Mutter calls the kernel's HDMI-A-1 HDMI-1.
+                      connector = lib.replaceStrings ["HDMI-A-"] ["HDMI-"] identity.connector;
+                    };
+                  mode = {
+                    inherit (monitor) width height;
+                    rate = monitor.refreshRate;
+                  };
+                };
+              }
+              // lib.optionalAttrs (index == 0) {primary = "yes";})
+            monitor.identities)
+          layout)))
+    placedLayouts;
+
+  monitorsXml = (pkgs.formats.xml {}).generate "monitors.xml" {
+    monitors = {
+      "@version" = "2";
+      configuration = configurations;
+    };
+  };
 
   # Reassert the layout whenever mutter writes its own. Comparing first keeps
   # the unit idempotent: the install below re-triggers the path unit, the next
@@ -35,7 +73,7 @@ in {
   #
   # Fractional scales in the file require the scale-monitor-framebuffer
   # experimental feature set in ./behavior.nix.
-  systemd.user.services.gnome-monitors-restore = lib.mkIf (monitorsXml != null) {
+  systemd.user.services.gnome-monitors-restore = lib.mkIf (placedLayouts != []) {
     Unit = {
       Description = "Restore the pinned GNOME monitor layout";
       Before = ["graphical-session-pre.target"];
@@ -52,7 +90,7 @@ in {
     Install.WantedBy = ["default.target"];
   };
 
-  systemd.user.paths.gnome-monitors-restore = lib.mkIf (monitorsXml != null) {
+  systemd.user.paths.gnome-monitors-restore = lib.mkIf (placedLayouts != []) {
     Unit.Description = "Watch for mutter rewriting the monitor layout";
     Path.PathChanged = "${config.xdg.configHome}/monitors.xml";
     Install.WantedBy = ["default.target"];

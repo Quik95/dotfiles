@@ -12,6 +12,7 @@
     ./dolphin.nix
     ./kdeconnect.nix
     ./locale.nix
+    ./monitors.nix
     ./nekors.nix
     ./panel.nix
     ./plasmoids

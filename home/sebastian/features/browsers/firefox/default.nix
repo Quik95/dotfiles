@@ -2,6 +2,7 @@
   pkgs,
   config,
   lib,
+  env,
   ...
 }: {
   imports = [
@@ -33,7 +34,10 @@
     profiles.default = {
       isDefault = true;
       name = "default";
-      search = import ./search.nix;
+      search = import ./search.nix {
+        inherit lib;
+        inherit (env) searchEngines;
+      };
 
       settings =
         {

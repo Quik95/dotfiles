@@ -27,5 +27,6 @@ in {
   terminal = "ghostty";
   pager = "bat";
   browser = "firefox";
+  searchEngines = import ./search-engines.nix;
   phoneDeviceId = "509f37abcafb46e6bb3dde9fc301c07d";
 }

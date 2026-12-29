@@ -23,6 +23,7 @@
     ../common/optional/ananicy.nix
     ../common/optional/bluetooth.nix
     ../common/optional/bootvine.nix
+    ../common/optional/chrome.nix
     ../common/optional/comma.nix
     ../common/optional/dev-tools.nix
     ../common/optional/keyd.nix
